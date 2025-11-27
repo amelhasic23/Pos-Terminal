@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test - Loyverse</title>
+    <style>
+        body { font-family: monospace; background: #0f1724; color: #e6eef8; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .test { background: #1a2332; padding: 15px; margin: 10px 0; border-radius: 8px; border-left: 3px solid #7c3aed; }
+        .success { border-left-color: #10b981; color: #10b981; }
+        .error { border-left-color: #ef4444; color: #ef4444; }
+        button { padding: 10px 15px; margin: 5px; background: #7c3aed; color: white; border: none; cursor: pointer; border-radius: 6px; }
+        button:hover { background: #06b6d4; }
+        pre { background: #0a0e17; padding: 10px; border-radius: 5px; overflow-x: auto; font-size: 11px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🔗 Loyverse API Test Suite</h1>
+    
+    <div class="test">
+        <h3>✅ Server Health Check</h3>
+        <button onclick="testHealth()">Test /health</button>
+        <pre id="health-result"></pre>
+    </div>
+    
+    <div class="test">
+        <h3>✅ Loyverse Items (First 3)</h3>
+        <button onclick="testItems()">Test /loyverse/items</button>
+        <pre id="items-result"></pre>
+    </div>
+    
+    <div class="test">
+        <h3>✅ All Items with Pagination</h3>
+        <button onclick="testAllItems()">Test /loyverse-all-items</button>
+        <pre id="all-items-result"></pre>
+    </div>
+    
+    <div class="test">
+        <h3>✅ System Status</h3>
+        <button onclick="testSystemStatus()">Test /system-info</button>
+        <pre id="status-result"></pre>
+    </div>
+    
+    <div class="test">
+        <h3>✅ Debug Token</h3>
+        <button onclick="testToken()">Test /debug-token</button>
+        <pre id="token-result"></pre>
+    </div>
+</div>
+
+<script>
+const BASE_URL = 'http://localhost:3001';
+
+async function testHealth() {
+    try {
+        const response = await fetch(`${BASE_URL}/health`);
+        const data = await response.json();
+        document.getElementById('health-result').textContent = JSON.stringify(data, null, 2);
+        document.getElementById('health-result').parentElement.classList.add('success');
+    } catch (error) {
+        document.getElementById('health-result').textContent = `❌ Error: ${error.message}`;
+        document.getElementById('health-result').parentElement.classList.add('error');
+    }
+}
+
+async function testItems() {
+    try {
+        const response = await fetch(`${BASE_URL}/loyverse/items?limit=3`);
+        const data = await response.json();
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${JSON.stringify(data)}`);
+        }
+        
+        const items = data.items ? data.items.slice(0, 3).map(i => ({
+            name: i.item_name,
+            sku: i.sku,
+            price: i.default_price
+        })) : [];
+        
+        document.getElementById('items-result').textContent = JSON.stringify(items, null, 2);
+        document.getElementById('items-result').parentElement.classList.add('success');
+    } catch (error) {
+        document.getElementById('items-result').textContent = `❌ Error: ${error.message}`;
+        document.getElementById('items-result').parentElement.classList.add('error');
+    }
+}
+
+async function testAllItems() {
+    try {
+        const response = await fetch(`${BASE_URL}/loyverse-all-items`);
+        const data = await response.json();
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        
+        const summary = {
+            total_items: data.total_count,
+            pages: data.pages_fetched,
+            first_3_items: data.items ? data.items.slice(0, 3).map(i => i.item_name) : []
+        };
+        
+        document.getElementById('all-items-result').textContent = JSON.stringify(summary, null, 2);
+        document.getElementById('all-items-result').parentElement.classList.add('success');
+    } catch (error) {
+        document.getElementById('all-items-result').textContent = `❌ Error: ${error.message}`;
+        document.getElementById('all-items-result').parentElement.classList.add('error');
+    }
+}
+
+async function testSystemStatus() {
+    try {
+        const response = await fetch(`${BASE_URL}/system-info`);
+        const data = await response.json();
+        document.getElementById('status-result').textContent = JSON.stringify(data, null, 2);
+        document.getElementById('status-result').parentElement.classList.add('success');
+    } catch (error) {
+        document.getElementById('status-result').textContent = `❌ Error: ${error.message}`;
+        document.getElementById('status-result').parentElement.classList.add('error');
+    }
+}
+
+async function testToken() {
+    try {
+        const response = await fetch(`${BASE_URL}/debug-token`);
+        const data = await response.json();
+        document.getElementById('token-result').textContent = JSON.stringify(data, null, 2);
+        document.getElementById('token-result').parentElement.classList.add('success');
+    } catch (error) {
+        document.getElementById('token-result').textContent = `❌ Error: ${error.message}`;
+        document.getElementById('token-result').parentElement.classList.add('error');
+    }
+}
+
+// Auto-run tests on load
+window.addEventListener('load', () => {
+    testHealth();
+    setTimeout(() => testSystemStatus(), 500);
+    setTimeout(() => testToken(), 1000);
+    setTimeout(() => testItems(), 1500);
+    setTimeout(() => testAllItems(), 2000);
+});
+</script>
+</body>
+</html>

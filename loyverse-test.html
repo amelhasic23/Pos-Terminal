@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loyverse API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .result { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        button { padding: 10px 20px; margin: 5px; font-size: 14px; }
+        pre { white-space: pre-wrap; max-height: 400px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Loyverse API Test</h1>
+    
+    <div>
+        <h3>Quick Tests:</h3>
+        <button onclick="testHealth()">🩺 Health Check</button>
+        <button onclick="testToken()">🔑 Token Debug</button>
+        <button onclick="testItems()">📦 Get Items (Regular)</button>
+        <button onclick="testAllItems()">📋 Get All Items (With Pagination)</button>
+        <button onclick="getRealTestItems()">🔍 Get Real Test Items</button>
+        <button onclick="testInventoryReduction()">📉 Test Inventory Reduction</button>
+        <button onclick="testOrderCompletion()">✅ Test Order Completion</button>
+        <button onclick="checkInventoryStatus()">📋 Check Inventory Status</button>
+        <button onclick="shutdownServer()" style="background: #ef4444; color: white;">🛑 Shutdown Server</button>
+        <button onclick="clearResults()">🧹 Clear Results</button>
+    </div>
+
+    <div id="results"></div>
+
+    <script>
+        function addResult(title, data, isError = false) {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = 'result ' + (isError ? 'error' : 'success');
+            
+            const now = new Date().toLocaleTimeString();
+            div.innerHTML = `
+                <h4>[${now}] ${title}</h4>
+                <pre>${typeof data === 'object' ? JSON.stringify(data, null, 2) : data}</pre>
+            `;
+            
+            results.insertBefore(div, results.firstChild);
+        }
+
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+        }
+
+        async function testHealth() {
+            try {
+                const response = await fetch('/health');
+                const data = await response.json();
+                addResult('✅ Health Check Success', data);
+            } catch (error) {
+                addResult('❌ Health Check Failed', error.message, true);
+            }
+        }
+
+        async function testToken() {
+            try {
+                const response = await fetch('/debug-token');
+                const data = await response.json();
+                addResult('🔑 Token Debug Info', data);
+            } catch (error) {
+                addResult('❌ Token Debug Failed', error.message, true);
+            }
+        }
+
+        async function testItems() {
+            try {
+                addResult('📦 Fetching Items...', 'Request started, please wait...');
+                
+                const response = await fetch('/loyverse/items?limit=10');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    const summary = {
+                        status: 'SUCCESS',
+                        items_count: data.items ? data.items.length : 0,
+                        total_count: data.total_count || 'Unknown',
+                        has_cursor: !!data.cursor,
+                        first_item: data.items && data.items.length > 0 ? {
+                            id: data.items[0].id,
+                            item_name: data.items[0].item_name,
+                            sku: data.items[0].sku
+                        } : null
+                    };
+                    addResult('✅ Items Fetched Successfully', summary);
+                } else {
+                    addResult('❌ Items Fetch Failed', data, true);
+                }
+            } catch (error) {
+                addResult('❌ Items Fetch Error', error.message, true);
+            }
+        }
+
+        async function testAllItems() {
+            try {
+                addResult('📋 Fetching All Items...', 'This may take a while, please wait...');
+                
+                const response = await fetch('/loyverse-all-items');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    const summary = {
+                        status: 'SUCCESS',
+                        total_items: data.total_count,
+                        pages_fetched: data.pages_fetched,
+                        message: data.message,
+                        sample_items: data.items ? data.items.slice(0, 3).map(item => ({
+                            id: item.id,
+                            item_name: item.item_name,
+                            sku: item.sku
+                        })) : []
+                    };
+                    addResult('✅ All Items Fetched Successfully', summary);
+                } else {
+                    addResult('❌ All Items Fetch Failed', data, true);
+                }
+            } catch (error) {
+                addResult('❌ All Items Fetch Error', error.message, true);
+            }
+        }
+
+        // Global variable to store real test items
+        let realTestItems = [];
+
+        async function getRealTestItems() {
+            try {
+                addResult('🔍 Fetching Real Test Items...', 'Getting actual items from your Loyverse account...');
+                
+                const response = await fetch('/test-items');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    realTestItems = data.items;
+                    addResult('✅ Real Test Items Retrieved', {
+                        total_items: data.items.length,
+                        items: data.items,
+                        message: 'You can now test inventory functions with real data'
+                    });
+                } else {
+                    addResult('❌ Failed to Get Test Items', data, true);
+                }
+            } catch (error) {
+                addResult('❌ Test Items Fetch Error', error.message, true);
+            }
+        }
+
+        async function testInventoryReduction() {
+            try {
+                // Check if we have real test items
+                if (realTestItems.length === 0) {
+                    addResult('⚠️ No Real Test Items', 'Please click "Get Real Test Items" first to fetch actual item IDs');
+                    return;
+                }
+                
+                // Use first real item
+                const testItem = realTestItems[0];
+                const testData = {
+                    item_id: testItem.variant_id || testItem.item_id,
+                    quantity: 1,
+                    sku: testItem.sku
+                };
+                
+                addResult('📉 Testing Inventory Reduction...', `Reducing inventory for ${testData.sku} (${testData.item_id})...`);
+                
+                const response = await fetch('/reduce-inventory', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(testData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    addResult('✅ Inventory Reduction Success', data);
+                } else {
+                    addResult('❌ Inventory Reduction Failed', data, true);
+                }
+            } catch (error) {
+                addResult('❌ Inventory Reduction Error', error.message, true);
+            }
+        }
+
+        async function testOrderCompletion() {
+            try {
+                // Check if we have real test items
+                if (realTestItems.length === 0) {
+                    addResult('⚠️ No Real Test Items', 'Please click "Get Real Test Items" first to fetch actual item IDs');
+                    return;
+                }
+                
+                // Create test order with real items (use up to 2 items)
+                const itemsToUse = realTestItems.slice(0, 2);
+                const testOrder = {
+                    order_id: `test_order_${Date.now()}`,
+                    items: itemsToUse.map((item, index) => ({
+                        item_id: item.item_id,
+                        variant_id: item.variant_id,
+                        sku: item.sku,
+                        quantity: 1 // Use small quantity for testing
+                    }))
+                };
+                
+                addResult('✅ Testing Order Completion...', `Processing order ${testOrder.order_id} with ${testOrder.items.length} items...`);
+                
+                const response = await fetch('/complete-order', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(testOrder)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok || response.status === 207) { // 207 = Multi-Status (partial success)
+                    addResult('✅ Order Completion Processed', data);
+                } else {
+                    addResult('❌ Order Completion Failed', data, true);
+                }
+            } catch (error) {
+                addResult('❌ Order Completion Error', error.message, true);
+            }
+        }
+
+        async function checkInventoryStatus() {
+            try {
+                addResult('🔍 Checking Inventory Status...', 'Checking inventory records for test items...');
+                
+                if (realTestItems.length === 0) {
+                    await getRealTestItems();
+                }
+                
+                if (realTestItems.length === 0) {
+                    addResult('❌ No Test Items Available', 'Cannot check inventory without real items. Please get real test items first.', true);
+                    return;
+                }
+                
+                // Check inventory for each test item
+                const inventoryResults = [];
+                
+                for (const testItem of realTestItems) {
+                    const itemId = testItem.variant_id || testItem.item_id;
+                    
+                    try {
+                        addResult('🔍 Checking item...', `${testItem.item_name} (${itemId})`);
+                        
+                        const response = await fetch(`/check-inventory/${itemId}`);
+                        const data = await response.json();
+                        
+                        if (response.ok) {
+                            inventoryResults.push({
+                                item_name: testItem.item_name,
+                                sku: testItem.sku,
+                                item_id: itemId,
+                                has_inventory: data.has_inventory,
+                                total_quantity: data.total_quantity,
+                                stores_count: data.stores_count,
+                                method_used: data.method_used
+                            });
+                        } else {
+                            inventoryResults.push({
+                                item_name: testItem.item_name,
+                                sku: testItem.sku,
+                                item_id: itemId,
+                                error: data.message || 'Unknown error'
+                            });
+                        }
+                    } catch (error) {
+                        inventoryResults.push({
+                            item_name: testItem.item_name,
+                            sku: testItem.sku,
+                            item_id: itemId,
+                            error: error.message
+                        });
+                    }
+                }
+                
+                addResult('📋 Inventory Status Summary', {
+                    total_items_checked: inventoryResults.length,
+                    items_with_inventory: inventoryResults.filter(r => r.has_inventory).length,
+                    items_without_inventory: inventoryResults.filter(r => !r.has_inventory && !r.error).length,
+                    items_with_errors: inventoryResults.filter(r => r.error).length,
+                    detailed_results: inventoryResults
+                });
+                
+            } catch (error) {
+                addResult('❌ Inventory Status Check Error', error.message, true);
+            }
+        }
+
+        async function checkInventoryStatus() {
+            try {
+                addResult('🔍 Checking Inventory Status...', 'Checking inventory records for test items...');
+                
+                if (realTestItems.length === 0) {
+                    await getRealTestItems();
+                }
+                
+                if (realTestItems.length === 0) {
+                    addResult('❌ No Test Items Available', 'Cannot check inventory without real items. Please get real test items first.', true);
+                    return;
+                }
+                
+                // Check inventory for each test item
+                const inventoryResults = [];
+                
+                for (const testItem of realTestItems) {
+                    const itemId = testItem.variant_id || testItem.item_id;
+                    
+                    try {
+                        const response = await fetch(`/check-inventory/${itemId}`);
+                        const data = await response.json();
+                        
+                        if (response.ok) {
+                            inventoryResults.push({
+                                item_name: testItem.item_name,
+                                sku: testItem.sku,
+                                item_id: itemId,
+                                has_inventory: data.has_inventory,
+                                total_quantity: data.total_quantity,
+                                stores_count: data.stores_count,
+                                method_used: data.method_used,
+                                inventory_records: data.inventory_records
+                            });
+                        } else {
+                            inventoryResults.push({
+                                item_name: testItem.item_name,
+                                sku: testItem.sku,
+                                item_id: itemId,
+                                error: data.message || 'Unknown error'
+                            });
+                        }
+                    } catch (error) {
+                        inventoryResults.push({
+                            item_name: testItem.item_name,
+                            sku: testItem.sku,
+                            item_id: itemId,
+                            error: error.message
+                        });
+                    }
+                }
+                
+                addResult('📋 Inventory Status Check Complete', {
+                    total_items_checked: inventoryResults.length,
+                    items_with_inventory: inventoryResults.filter(r => r.has_inventory).length,
+                    items_without_inventory: inventoryResults.filter(r => !r.has_inventory && !r.error).length,
+                    items_with_errors: inventoryResults.filter(r => r.error).length,
+                    detailed_results: inventoryResults
+                });
+                
+            } catch (error) {
+                addResult('❌ Inventory Status Check Error', error.message, true);
+            }
+        }
+
+        async function shutdownServer() {
+            if (!confirm('Are you sure you want to shutdown the server?')) {
+                return;
+            }
+            
+            try {
+                addResult('🛑 Shutting Down Server...', 'Sending shutdown command to server...');
+                
+                // Use fetch with timeout and better error handling
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 second timeout
+                
+                const response = await fetch('/shutdown', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    signal: controller.signal
+                });
+                
+                clearTimeout(timeoutId);
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    addResult('✅ Shutdown Command Sent Successfully', {
+                        message: data.message,
+                        timestamp: data.timestamp,
+                        delay: `Server will shutdown in ${data.delay_seconds} seconds`,
+                        note: 'This page will become unavailable after shutdown'
+                    });
+                    
+                    // Show final message after delay
+                    setTimeout(() => {
+                        addResult('⏰ Server Has Shut Down', 'Server is now stopped. Restart server manually to continue.');
+                    }, (data.delay_seconds * 1000) + 500);
+                    
+                } else {
+                    addResult('❌ Shutdown Failed', data, true);
+                }
+                
+            } catch (error) {
+                // Handle the expected "Failed to fetch" error when server shuts down
+                if (error.name === 'AbortError') {
+                    addResult('⏰ Shutdown Timeout', 'Server may have shut down (timeout after 5 seconds)', false);
+                } else if (error.message.includes('Failed to fetch')) {
+                    addResult('✅ Server Shut Down Successfully', 'Connection lost - server has been shut down successfully', false);
+                } else {
+                    addResult('❌ Shutdown Error', `Error: ${error.message}`, true);
+                }
+            }
+        }
+
+        // Auto-run health check on page load
+        window.addEventListener('load', () => {
+            testHealth();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 HTTP 405 & CORS Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .test-section {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .test-section h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-danger {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #ee5a52;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-success {
+            background: #51cf66;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #40c057;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(81, 207, 102, 0.4);
+        }
+
+        .result-box {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .status-200 { color: #51cf66; font-weight: bold; }
+        .status-400 { color: #ffa500; font-weight: bold; }
+        .status-404 { color: #ff8c00; font-weight: bold; }
+        .status-405 { color: #ff6b6b; font-weight: bold; }
+        .status-500 { color: #c92a2a; font-weight: bold; }
+
+        .cors-check {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .cors-item {
+            background: #f0f0f0;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .cors-ok { color: #51cf66; }
+        .cors-missing { color: #ff6b6b; }
+
+        .info-box {
+            background: #e7f5ff;
+            border-left: 4px solid #0066ff;
+            padding: 12px;
+            border-radius: 4px;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(102, 126, 234, 0.3);
+            border-radius: 50%;
+            border-top-color: #667eea;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #667eea;
+        }
+
+        .test-results {
+            margin-top: 20px;
+        }
+
+        .result-row {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 10px;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .result-value {
+            color: #333;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 HTTP 405 & CORS Zaštita Test</h1>
+
+        <div class="info-box">
+            <strong>ℹ️ Info:</strong> Ovi testovi provjeravaju da li server pravilno vraća CORS headere za sve greške (4xx, 5xx).
+        </div>
+
+        <div class="test-section">
+            <h3>✅ Test 1: POST na /start-server (trebalo bi 200)</h3>
+            <button class="btn-primary" onclick="testStartServer()">Pokreni Test</button>
+            <div id="result-1" class="result-box" style="display:none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>✅ Test 2: POST sa lošim JSON (trebalo bi 400)</h3>
+            <button class="btn-primary" onclick="testBadJSON()">Pokreni Test</button>
+            <div id="result-2" class="result-box" style="display:none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>✅ Test 3: GET na POST-only endpoint (trebalo bi 404)</h3>
+            <button class="btn-primary" onclick="testWrongMethod()">Pokreni Test</button>
+            <div id="result-3" class="result-box" style="display:none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>✅ Test 4: Nepostojeći endpoint (trebalo bi 404)</h3>
+            <button class="btn-primary" onclick="testNotFound()">Pokreni Test</button>
+            <div id="result-4" class="result-box" style="display:none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>✅ Test 5: CORS Preflight (trebalo bi 200)</h3>
+            <button class="btn-primary" onclick="testCORSPreflight()">Pokreni Test</button>
+            <div id="result-5" class="result-box" style="display:none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>🧬 Sve Testove Odjed</h3>
+            <button class="btn-success" onclick="runAllTests()">🚀 Pokreni Sve Testove</button>
+            <div id="all-results" class="result-box" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3001';
+
+        function formatJSON(obj) {
+            return JSON.stringify(obj, null, 2);
+        }
+
+        function getStatusClass(status) {
+            if (status >= 200 && status < 300) return 'status-200';
+            if (status === 400) return 'status-400';
+            if (status === 404) return 'status-404';
+            if (status === 405) return 'status-405';
+            if (status >= 500) return 'status-500';
+            return '';
+        }
+
+        function checkCORSHeaders(headers) {
+            const required = [
+                'Access-Control-Allow-Methods',
+                'Access-Control-Allow-Headers',
+                'Access-Control-Allow-Origin',
+                'Access-Control-Allow-Credentials'
+            ];
+
+            let results = [];
+            required.forEach(header => {
+                const hasHeader = headers.has(header.toLowerCase());
+                results.push({
+                    header,
+                    present: hasHeader,
+                    value: hasHeader ? headers.get(header.toLowerCase()) : 'MISSING'
+                });
+            });
+
+            return results;
+        }
+
+        async function testStartServer() {
+            const resultDiv = document.getElementById('result-1');
+            resultDiv.innerHTML = '<div class="loading"><div class="spinner"></div> Testiram...</div>';
+            resultDiv.style.display = 'block';
+
+            try {
+                const response = await fetch(`${API_URL}/start-server`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                const corsHeaders = checkCORSHeaders(response.headers);
+                const statusClass = getStatusClass(response.status);
+                const data = await response.json();
+
+                let html = `<div class="${statusClass}">Status: ${response.status} ${response.statusText}</div>`;
+                html += `<div style="margin: 10px 0;"><strong>CORS Headers:</strong></div>`;
+                html += `<div class="test-results">`;
+                corsHeaders.forEach(h => {
+                    const corsClass = h.present ? 'cors-ok' : 'cors-missing';
+                    html += `<div class="result-row"><div class="result-label">${h.header}</div><div class="result-value ${corsClass}">${h.present ? '✅ ' + h.value : '❌ NEDOSTAJE'}</div></div>`;
+                });
+                html += `</div>`;
+                html += `<div style="margin-top: 10px;"><strong>Response:</strong></div>`;
+                html += `<pre>${formatJSON(data)}</pre>`;
+
+                resultDiv.innerHTML = html;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="status-500">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        async function testBadJSON() {
+            const resultDiv = document.getElementById('result-2');
+            resultDiv.innerHTML = '<div class="loading"><div class="spinner"></div> Testiram...</div>';
+            resultDiv.style.display = 'block';
+
+            try {
+                const response = await fetch(`${API_URL}/complete-order`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+
+                const corsHeaders = checkCORSHeaders(response.headers);
+                const statusClass = getStatusClass(response.status);
+                const data = await response.json();
+
+                let html = `<div class="${statusClass}">Status: ${response.status} ${response.statusText}</div>`;
+                html += `<div style="margin: 10px 0;"><strong>CORS Headers:</strong></div>`;
+                html += `<div class="test-results">`;
+                corsHeaders.forEach(h => {
+                    const corsClass = h.present ? 'cors-ok' : 'cors-missing';
+                    html += `<div class="result-row"><div class="result-label">${h.header}</div><div class="result-value ${corsClass}">${h.present ? '✅ ' + h.value : '❌ NEDOSTAJE'}</div></div>`;
+                });
+                html += `</div>`;
+                html += `<div style="margin-top: 10px;"><strong>Response:</strong></div>`;
+                html += `<pre>${formatJSON(data)}</pre>`;
+
+                resultDiv.innerHTML = html;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="status-500">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        async function testWrongMethod() {
+            const resultDiv = document.getElementById('result-3');
+            resultDiv.innerHTML = '<div class="loading"><div class="spinner"></div> Testiram...</div>';
+            resultDiv.style.display = 'block';
+
+            try {
+                const response = await fetch(`${API_URL}/complete-order`, {
+                    method: 'GET',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                const corsHeaders = checkCORSHeaders(response.headers);
+                const statusClass = getStatusClass(response.status);
+                const data = await response.json();
+
+                let html = `<div class="${statusClass}">Status: ${response.status} ${response.statusText}</div>`;
+                html += `<div style="margin: 10px 0;"><strong>CORS Headers:</strong></div>`;
+                html += `<div class="test-results">`;
+                corsHeaders.forEach(h => {
+                    const corsClass = h.present ? 'cors-ok' : 'cors-missing';
+                    html += `<div class="result-row"><div class="result-label">${h.header}</div><div class="result-value ${corsClass}">${h.present ? '✅ ' + h.value : '❌ NEDOSTAJE'}</div></div>`;
+                });
+                html += `</div>`;
+                html += `<div style="margin-top: 10px;"><strong>Response:</strong></div>`;
+                html += `<pre>${formatJSON(data)}</pre>`;
+
+                resultDiv.innerHTML = html;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="status-500">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        async function testNotFound() {
+            const resultDiv = document.getElementById('result-4');
+            resultDiv.innerHTML = '<div class="loading"><div class="spinner"></div> Testiram...</div>';
+            resultDiv.style.display = 'block';
+
+            try {
+                const response = await fetch(`${API_URL}/nepostojeći-endpoint-xyz`, {
+                    method: 'GET'
+                });
+
+                const corsHeaders = checkCORSHeaders(response.headers);
+                const statusClass = getStatusClass(response.status);
+                const data = await response.json();
+
+                let html = `<div class="${statusClass}">Status: ${response.status} ${response.statusText}</div>`;
+                html += `<div style="margin: 10px 0;"><strong>CORS Headers:</strong></div>`;
+                html += `<div class="test-results">`;
+                corsHeaders.forEach(h => {
+                    const corsClass = h.present ? 'cors-ok' : 'cors-missing';
+                    html += `<div class="result-row"><div class="result-label">${h.header}</div><div class="result-value ${corsClass}">${h.present ? '✅ ' + h.value : '❌ NEDOSTAJE'}</div></div>`;
+                });
+                html += `</div>`;
+                html += `<div style="margin-top: 10px;"><strong>Response:</strong></div>`;
+                html += `<pre>${formatJSON(data)}</pre>`;
+
+                resultDiv.innerHTML = html;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="status-500">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        async function testCORSPreflight() {
+            const resultDiv = document.getElementById('result-5');
+            resultDiv.innerHTML = '<div class="loading"><div class="spinner"></div> Testiram...</div>';
+            resultDiv.style.display = 'block';
+
+            try {
+                const response = await fetch(`${API_URL}/complete-order`, {
+                    method: 'OPTIONS',
+                    headers: {
+                        'Origin': window.location.origin,
+                        'Access-Control-Request-Method': 'POST'
+                    }
+                });
+
+                const corsHeaders = checkCORSHeaders(response.headers);
+                const statusClass = getStatusClass(response.status);
+
+                let html = `<div class="${statusClass}">Status: ${response.status} ${response.statusText}</div>`;
+                html += `<div style="margin: 10px 0;"><strong>CORS Preflight Headers:</strong></div>`;
+                html += `<div class="test-results">`;
+                corsHeaders.forEach(h => {
+                    const corsClass = h.present ? 'cors-ok' : 'cors-missing';
+                    html += `<div class="result-row"><div class="result-label">${h.header}</div><div class="result-value ${corsClass}">${h.present ? '✅ ' + h.value : '❌ NEDOSTAJE'}</div></div>`;
+                });
+                html += `</div>`;
+
+                resultDiv.innerHTML = html;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="status-500">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        async function runAllTests() {
+            const resultDiv = document.getElementById('all-results');
+            resultDiv.innerHTML = '<div class="loading"><div class="spinner"></div> Pokrenavam sve testove...</div>';
+            resultDiv.style.display = 'block';
+
+            let results = [];
+
+            const tests = [
+                { name: 'POST /start-server', method: 'POST', url: '/start-server', body: null, expectedStatus: 200 },
+                { name: 'POST /complete-order (bad JSON)', method: 'POST', url: '/complete-order', body: {}, expectedStatus: 400 },
+                { name: 'GET /complete-order', method: 'GET', url: '/complete-order', body: null, expectedStatus: 404 },
+                { name: 'GET /nepostojeći-endpoint', method: 'GET', url: '/nepostojeći-endpoint-xyz', body: null, expectedStatus: 404 }
+            ];
+
+            for (const test of tests) {
+                try {
+                    const response = await fetch(`${API_URL}${test.url}`, {
+                        method: test.method,
+                        headers: { 'Content-Type': 'application/json' },
+                        body: test.body ? JSON.stringify(test.body) : undefined
+                    });
+
+                    const corsHeaders = checkCORSHeaders(response.headers);
+                    const hasCORS = corsHeaders.every(h => h.present);
+                    const statusOK = response.status === test.expectedStatus;
+
+                    results.push({
+                        name: test.name,
+                        status: response.status,
+                        statusOK,
+                        expectedStatus: test.expectedStatus,
+                        hasCORS,
+                        corsCount: corsHeaders.filter(h => h.present).length
+                    });
+                } catch (error) {
+                    results.push({
+                        name: test.name,
+                        error: error.message,
+                        statusOK: false,
+                        hasCORS: false
+                    });
+                }
+            }
+
+            let html = '<strong>📊 Rezultati:</strong><br><br>';
+            html += '<div class="test-results">';
+
+            results.forEach(r => {
+                const statusClass = r.statusOK ? 'cors-ok' : 'cors-missing';
+                const corsClass = r.hasCORS ? 'cors-ok' : 'cors-missing';
+                html += `<div style="padding: 8px; border-bottom: 1px solid #eee;">`;
+                html += `<div><strong>${r.name}</strong></div>`;
+                html += `<div class="result-row"><div class="result-label">Status</div><div class="result-value ${statusClass}">${r.status} (očekivano: ${r.expectedStatus}) ${r.statusOK ? '✅' : '❌'}</div></div>`;
+                html += `<div class="result-row"><div class="result-label">CORS</div><div class="result-value ${corsClass}">${r.corsCount || 0} header-a ${r.hasCORS ? '✅' : '❌'}</div></div>`;
+                html += `</div>`;
+            });
+
+            html += '</div>';
+
+            const allPassed = results.every(r => r.statusOK && r.hasCORS);
+            html += `<div style="margin-top: 15px; padding: 12px; background: ${allPassed ? '#d3f9d8' : '#ffe0e0'}; border-radius: 4px;">`;
+            html += `${allPassed ? '✅ SVE TESTOVE PROŠLI!' : '❌ NEKI TESTOVI SU PALI'}`;
+            html += `</div>`;
+
+            resultDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

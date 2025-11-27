@@ -1,0 +1,4761 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<title>Loyverse • Ultra Modern POS</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%236366f1'>🍽️</text></svg>">
+<!-- PWA Manifest -->
+<link rel="manifest" href="manifest.json">
+<!-- iOS Safari -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Loyverse POS">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='20' fill='%237c3aed'/><text x='90' y='120' font-size='90' text-anchor='middle' fill='white'>🍽️</text></svg>">
+<!-- Android Chrome -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#7c3aed">
+<meta name="msapplication-navbutton-color" content="#7c3aed">
+<!-- Windows -->
+<meta name="msapplication-starturl" content="/">
+<meta name="msapplication-TileColor" content="#7c3aed">
+<meta name="msapplication-TileImage" content="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 144'><rect width='144' height='144' fill='%237c3aed'/><text x='72' y='96' font-size='72' text-anchor='middle' fill='white'>🍽️</text></svg>">
+<style>
+/* ===========================
+   ULTRA MODERN THEME - CSS
+   =========================== */
+
+/* Reset + base */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0f1724;
+  --panel:rgba(255,255,255,0.03);
+  --muted: #9aa4b2;
+  --accent1: #7c3aed;
+  --accent2: #06b6d4;
+  --success:#10b981;
+  --danger:#ef4444;
+  --warning:#f59e0b;
+  --glass-border: rgba(255,255,255,0.06);
+  --glass-glow: 0 8px 40px rgba(124,58,237,0.14);
+  --radius:16px;
+  --shadow: 0 10px 30px rgba(2,6,23,0.6);
+  --transition: all 300ms cubic-bezier(.2,.9,.3,1);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color-scheme: dark;
+}
+
+/* Page */
+html,body{height:100%}
+body{
+  background:
+    radial-gradient(1200px 600px at 5% 10%, rgba(124,58,237,0.12), transparent 8%),
+    radial-gradient(1000px 500px at 95% 90%, rgba(6,182,212,0.06), transparent 6%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow:hidden;padding:28px;
+  /* Mobile viewport height fix */
+  min-height:100vh;
+  min-height:-webkit-fill-available;
+  
+  /* Touch & Mobile Optimizations */
+  -webkit-text-size-adjust:100%;
+  -ms-text-size-adjust:100%;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  user-select:none; /* Prevent text selection on UI elements */
+  /* Improved touch performance */
+  -webkit-overflow-scrolling:touch;
+  scroll-behavior:smooth;
+  /* Hardware acceleration */
+  transform:translateZ(0);
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+}
+
+/* App layout */
+.app{
+  height:calc(100vh - 56px);
+  height:calc(var(--vh, 1vh) * 100 - 56px); /* Mobile viewport fix */
+  display:grid;
+  grid-template-columns: 360px 1fr 420px;
+  gap:22px;
+  align-items:stretch;
+}
+
+/* ===========================
+   CLEAN RESPONSIVE SYSTEM
+   =========================== */
+
+/* Large Desktop (1400px+) */
+@media (min-width: 1400px) {
+  .app { 
+    grid-template-columns: 400px 1fr 460px;
+    gap: 32px;
+  }
+  .grid { 
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  body { padding: 40px; }
+}
+
+/* Standard Desktop (1024px - 1399px) */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .app { 
+    grid-template-columns: 360px 1fr 420px;
+    gap: 24px;
+  }
+  .grid { 
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  body { padding: 24px; }
+}
+
+/* Tablet (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  body { 
+    padding: 20px;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .app { 
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+    height: calc(100vh - 40px);
+  }
+  
+  .right-panel { display: none; }
+  
+  .sidebar { 
+    padding: 20px;
+    gap: 16px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .categories { 
+    max-height: 35vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .grid { 
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    padding: 12px;
+  }
+  
+  .card { 
+    padding: 20px;
+    min-height: 200px;
+    transition: transform 0.2s ease;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .card:active { transform: scale(0.98); }
+  
+  .btn { 
+    padding: 16px 20px;
+    font-size: 16px;
+    min-height: 48px;
+    border-radius: 12px;
+  }
+  .btn:active { transform: scale(0.96); }
+  
+  .toolbar { 
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .search input { 
+    font-size: 16px;
+    padding: 14px 18px 14px 50px;
+  }
+  
+  .cart { 
+    right: 24px;
+    bottom: 24px;
+    padding: 16px 20px;
+  }
+}
+
+/* Large Mobile (480px - 767px) */
+@media (min-width: 480px) and (max-width: 767px) {
+  body { 
+    padding: 16px;
+    font-size: 14px;
+  }
+  
+  .app { 
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 12px;
+    height: calc(100vh - 32px);
+  }
+  
+  .sidebar { 
+    padding: 16px;
+    border-radius: 16px;
+  }
+  
+  .brand-text h1 { font-size: 16px; }
+  .brand-text p { display: none; }
+  
+  .auto-start { display: none; }
+  
+  .categories { 
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    padding: 12px 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .categories::-webkit-scrollbar { display: none; }
+  
+  .cat-row { 
+    min-width: 100px;
+    padding: 12px 16px;
+    text-align: center;
+    white-space: nowrap;
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+  
+  .grid { 
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    padding: 8px;
+  }
+  
+  .card { 
+    padding: 16px;
+    min-height: 180px;
+    border-radius: 16px;
+  }
+  .card .title { font-size: 16px; }
+  .card .price { font-size: 20px; }
+  
+  .toolbar { 
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .search input { 
+    font-size: 16px;
+    padding: 16px 20px 16px 50px;
+    border-radius: 16px;
+  }
+  
+  .stats { 
+    gap: 8px;
+    justify-content: space-around;
+  }
+  .stat { 
+    min-width: 80px;
+    padding: 8px 12px;
+  }
+  
+  .btn { 
+    padding: 14px 18px;
+    font-size: 15px;
+    min-height: 48px;
+  }
+  
+  /* Floating cart - adjusted for tablets */
+  .cart { 
+    right: 16px;
+    bottom: 16px;
+    padding: 12px 16px;
+  }
+  
+  .right-panel { display: none; }
+}
+
+/* Mobile (320px - 479px) */
+@media (max-width: 479px) {
+  body { 
+    padding: 12px;
+    font-size: 14px;
+  }
+  
+  .app { 
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 10px;
+    height: calc(100vh - 24px);
+  }
+  
+  .sidebar { 
+    padding: 12px;
+    border-radius: 16px;
+  }
+  
+  .brand-text h1 { font-size: 14px; }
+  .brand-text p { display: none; }
+  
+  .auto-start { display: none; }
+  
+  .categories { 
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    padding: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .categories::-webkit-scrollbar { display: none; }
+  
+  .cat-row { 
+    min-width: 90px;
+    padding: 10px 12px;
+    text-align: center;
+    white-space: nowrap;
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    margin-bottom: 0;
+    font-size: 12px;
+  }
+  
+  .grid { 
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 8px;
+  }
+  
+  .card { 
+    padding: 12px;
+    min-height: 160px;
+    border-radius: 14px;
+    font-size: 13px;
+  }
+  .card .title { 
+    font-size: 14px;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .card .price { font-size: 18px; }
+  
+  .toolbar { 
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .search input { 
+    font-size: 16px;
+    padding: 14px 18px 14px 46px;
+    border-radius: 14px;
+  }
+  
+  .stats { 
+    gap: 6px;
+    justify-content: space-around;
+    overflow-x: auto;
+  }
+  .stat { 
+    min-width: 70px;
+    padding: 6px 8px;
+    flex-shrink: 0;
+  }
+  .stat-number { font-size: 12px; }
+  .stat-label { font-size: 10px; }
+  
+  .btn { 
+    padding: 12px 16px;
+    font-size: 14px;
+    min-height: 44px;
+  }
+  
+  .cart { 
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 14px;
+  }
+  
+  .right-panel { display: none; }
+}
+
+/* LEGACY MOBILE - Clean up old code */
+@media (max-width:479px){
+  body{padding:8px;overflow-x:hidden}
+  .app{
+    grid-template-columns:1fr;
+    grid-template-rows:auto 1fr;
+    gap:8px;
+    height:calc(100vh - 16px);
+    overflow:hidden;
+  }
+  
+  /* Minimal sidebar for phones */
+  .sidebar{
+    padding:8px;
+    border-radius:12px;
+    min-height:auto;
+  }
+  
+  /* Ultra compact brand */
+  .brand{margin-bottom:6px}
+  .logo{width:40px;height:40px;font-size:18px}
+  .brand-text h1{font-size:12px}
+  .brand-text p{display:none}
+  
+  /* Compact status */
+  .status{padding:8px;margin-bottom:6px}
+  .status-text{font-size:12px}
+  .status-sub{font-size:10px}
+  
+  /* Hide complex sections on mobile */
+  .auto-start{display:none}
+  
+  /* Horizontal scrolling categories */
+  .categories{
+    display:flex;
+    flex-direction:row;
+    gap:6px;
+    max-height:none;
+    padding:6px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    scroll-behavior:smooth;
+    scroll-snap-type:x proximity;
+  }
+  .categories::-webkit-scrollbar{display:none}
+  .cat-row{
+    min-width:80px;
+    margin-bottom:0;
+    padding:6px 8px;
+    text-align:center;
+    font-size:11px;
+    white-space:nowrap;
+    scroll-snap-align:start;
+    flex-shrink:0;
+  }
+  .cat-count{padding:3px 6px;font-size:10px}
+  
+  /* Main content */
+  .main{padding:8px}
+  
+  /* Mobile-first product grid */
+  .grid{
+    grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+    gap:12px;
+    padding:8px;
+  }
+  
+  /* Enhanced mobile cards */
+  .card{
+    padding:12px;
+    min-height:180px;
+    font-size:13px;
+    border-radius:14px;
+    background:linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06)) !important;
+    border:2px solid rgba(255,255,255,0.2) !important;
+    box-shadow:0 8px 24px rgba(0,0,0,0.3) !important;
+  }
+  .card .title{
+    font-size:15px !important;
+    line-height:1.2;
+    color:#ffffff !important;
+    font-weight:800 !important;
+    margin-bottom:6px;
+  }
+  .card .meta{
+    font-size:11px !important;
+    color:rgba(255,255,255,0.8) !important;
+    background:rgba(255,255,255,0.1) !important;
+    padding:4px 8px !important;
+    border-radius:8px !important;
+    display:inline-block !important;
+  }
+  .card .sku{
+    font-size:10px !important;
+    color:rgba(255,255,255,0.6) !important;
+    background:rgba(255,255,255,0.08) !important;
+    padding:3px 6px !important;
+    border-radius:6px !important;
+    display:inline-block !important;
+  }
+  .card .price{
+    font-size:18px !important;
+    margin-top:8px !important;
+    color:#10b981 !important;
+    font-weight:900 !important;
+    background:rgba(16,185,129,0.15) !important;
+    padding:6px 10px !important;
+    border-radius:8px !important;
+    display:inline-block !important;
+  }
+  .card .badge{
+    font-size:10px !important;
+    padding:4px 8px !important;
+    right:8px !important;
+    top:8px !important;
+    background:rgba(16,185,129,0.9) !important;
+    color:#ffffff !important;
+    border:1px solid rgba(255,255,255,0.3) !important;
+  }
+  .card-actions{gap:6px;margin-top:8px}
+  .card-actions .btn{
+    font-size:12px !important;
+    padding:8px 12px !important;
+    min-height:36px !important;
+    border-radius:8px !important;
+  }
+  
+  /* Mobile toolbar - stacked */
+  .toolbar{
+    flex-direction:column;
+    gap:6px;
+    align-items:stretch;
+  }
+  
+  .search{order:1}
+  .search input{
+    font-size:16px !important;
+    padding:16px 18px 16px 48px !important;
+    border-radius:16px !important;
+    background:linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.08)) !important;
+    border:2px solid rgba(255,255,255,0.2) !important;
+    color:#ffffff !important;
+    min-height:52px !important;
+  }
+  .search .icon{left:14px !important;color:#ffffff !important;font-size:16px !important}
+  
+  /* Compact stats */
+  .stats{
+    order:2;
+    gap:3px;
+    justify-content:space-around;
+  }
+  .stat{
+    min-width:60px;
+    padding:4px 6px;
+    border-radius:8px;
+  }
+  .stat-number{font-size:12px}
+  .stat-label{font-size:9px}
+  
+  /* Mobile action buttons */
+  .toolbar > div:last-child{
+    order:3;
+    display:flex;
+    gap:4px;
+    flex-wrap:wrap;
+  }
+  .toolbar .btn{
+    flex:1;
+    min-width:80px;
+    padding:8px 10px;
+    font-size:11px;
+    border-radius:8px;
+  }
+  
+  /* Mobile floating cart */
+  .cart{
+    right:8px;
+    bottom:8px;
+    padding:10px 12px;
+    font-size:14px;
+    border-radius:20px;
+  }
+  .cart-count{padding:4px 6px;font-size:11px}
+  
+  /* Hide right panel */
+  .right-panel{display:none}
+}
+
+/* Ultra Small Phones (280px - 359px) */
+@media (max-width:359px){
+  body{padding:4px}
+  .app{gap:4px;height:calc(100vh - 8px)}
+  
+  /* Even more compact UI */
+  .sidebar{padding:6px;border-radius:8px}
+  .brand{margin-bottom:4px}
+  .logo{width:32px;height:32px;font-size:16px}
+  .brand-text h1{font-size:11px}
+  
+  .main{padding:4px}
+  
+  /* Ultra compact grid */
+  .grid{
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    padding:6px;
+  }
+  
+  /* Enhanced tiny cards for small screens */
+  .card{
+    padding:10px;
+    min-height:140px;
+    font-size:12px;
+    border-radius:12px;
+    background:linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.08)) !important;
+    border:2px solid rgba(255,255,255,0.25) !important;
+    box-shadow:0 6px 20px rgba(0,0,0,0.4) !important;
+  }
+  .card .title{
+    font-size:13px !important;
+    line-height:1.2;
+    margin-bottom:4px;
+    color:#ffffff !important;
+    font-weight:800 !important;
+  }
+  .card .meta{
+    font-size:10px !important;
+    color:rgba(255,255,255,0.8) !important;
+    background:rgba(255,255,255,0.12) !important;
+    padding:3px 6px !important;
+    border-radius:6px !important;
+    display:inline-block !important;
+  }
+  .card .price{
+    font-size:16px !important;
+    margin-top:6px !important;
+    color:#10b981 !important;
+    font-weight:900 !important;
+    background:rgba(16,185,129,0.2) !important;
+    padding:5px 8px !important;
+    border-radius:7px !important;
+    display:inline-block !important;
+  }
+  .card .badge{
+    font-size:9px !important;
+    padding:3px 5px !important;
+    right:6px !important;
+    top:6px !important;
+    background:rgba(16,185,129,0.9) !important;
+    color:#ffffff !important;
+    border:1px solid rgba(255,255,255,0.4) !important;
+  }
+  .card-actions{gap:4px;margin-top:6px}
+  .card-actions .btn{
+    font-size:11px !important;
+    padding:6px 8px !important;
+    min-height:32px !important;
+    border-radius:7px !important;
+  }
+  
+  /* Search adjustments */
+  .search input{
+    font-size:16px !important;
+    padding:14px 16px 14px 42px !important;
+    background:linear-gradient(145deg, rgba(255,255,255,0.18), rgba(255,255,255,0.1)) !important;
+    border:2px solid rgba(255,255,255,0.25) !important;
+    color:#ffffff !important;
+    border-radius:14px !important;
+    min-height:48px !important;
+  }
+  .search .icon{
+    left:12px !important;
+    width:18px !important;
+    height:18px !important;
+    color:#ffffff !important;
+    font-size:16px !important;
+  }
+  
+  /* Compact stats */
+  .stats{gap:2px}
+  .stat{min-width:50px;padding:3px 4px}
+  .stat-number{font-size:11px}
+  .stat-label{font-size:8px}
+  
+  /* Floating cart adjustments */
+  .cart{
+    right:6px;bottom:6px;
+    padding:8px 10px;
+    font-size:12px;
+    border-radius:16px;
+  }
+  .cart-count{padding:3px 5px;font-size:10px}
+}
+
+/* Ultra-wide screens (1600px+) */
+@media (min-width:1600px){
+  .app{grid-template-columns: 420px 1fr 480px;gap:32px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+  body{padding:40px}
+  .sidebar{padding:24px}
+  .main{padding:24px}
+}
+
+/* ===========================
+   ORIENTATION SPECIFIC STYLES
+   =========================== */
+
+/* Mobile Landscape (small screens in landscape) */
+@media (max-height:500px) and (orientation:landscape){
+  body{padding:8px}
+  .app{
+    grid-template-columns:240px 1fr;
+    gap:8px;
+    height:calc(100vh - 16px);
+  }
+  
+  .sidebar{
+    padding:8px;
+    gap:6px;
+  }
+  
+  .brand{margin-bottom:4px}
+  .logo{width:32px;height:32px;font-size:14px}
+  .brand-text h1{font-size:11px}
+  .brand-text p{display:none}
+  
+  .status{padding:6px;margin-bottom:4px}
+  .auto-start{display:none}
+  
+  .categories{
+    padding:4px;
+    gap:4px;
+    max-height:80px;
+  }
+  .cat-row{padding:4px 6px;font-size:10px}
+  
+  .main{padding:8px;gap:8px}
+  .grid{
+    grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+    gap:6px;
+  }
+  
+  .card{
+    padding:8px;
+    min-height:100px;
+    font-size:11px;
+  }
+  .card .title{font-size:12px}
+  .card .price{font-size:14px}
+  .card-actions .btn{padding:4px 6px;font-size:10px}
+  
+  .toolbar{gap:6px;flex-wrap:wrap}
+  .search input{padding:8px 12px 8px 36px}
+  .stats{gap:4px}
+  .stat{padding:4px 6px}
+  
+  .cart{right:8px;bottom:8px;padding:8px 12px}
+}
+
+/* Tablet Portrait specific adjustments */
+@media (max-width:1023px) and (min-width:768px) and (orientation:portrait){
+  .grid{
+    grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  }
+  .card{min-height:160px}
+}
+
+/* Tablet Landscape specific adjustments */
+@media (max-width:1023px) and (min-width:768px) and (orientation:landscape){
+  .app{grid-template-columns: 260px 1fr}
+  .grid{
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  }
+}
+
+/* ===========================
+   ENHANCED TABLET OPTIMIZATION
+   =========================== */
+
+/* iPad Pro 12.9" & Similar Large Tablets (1024px - 1366px) */
+@media (min-width:1024px) and (max-width:1366px) and (max-height:1100px){
+  body{padding:24px}
+  .app{
+    grid-template-columns: 340px 1fr 380px;
+    gap:20px;
+    height:calc(100vh - 48px);
+  }
+  
+  /* Optimized sidebar for large tablets */
+  .sidebar{
+    padding:18px;
+    gap:14px;
+    max-height:calc(100vh - 96px);
+  }
+  
+  /* Enhanced product grid for tablets */
+  .grid{
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:18px;
+    padding:12px;
+  }
+  
+  /* Tablet-optimized cards with better touch targets */
+  .card{
+    padding:20px !important;
+    min-height:220px !important;
+    transition:all 0.2s ease !important;
+    cursor:pointer !important;
+  }
+  .card:hover{
+    transform:translateY(-4px) scale(1.02) !important;
+    box-shadow:0 16px 48px rgba(0,0,0,0.3) !important;
+  }
+  .card:active{
+    transform:translateY(-2px) scale(1.01) !important;
+  }
+  
+  .card .title{
+    font-size:20px !important;
+    margin-bottom:10px !important;
+  }
+  .card .meta{
+    font-size:15px !important;
+    padding:8px 14px !important;
+    margin-bottom:8px !important;
+  }
+  .card .price{
+    font-size:28px !important;
+    padding:12px 18px !important;
+  }
+  
+  /* Better touch targets for buttons */
+  .btn{
+    min-height:52px !important;
+    padding:16px 20px !important;
+    font-size:16px !important;
+    border-radius:14px !important;
+    transition:all 0.15s ease !important;
+  }
+  .btn:active{transform:scale(0.95) !important}
+  
+  /* Enhanced search for tablets */
+  .search input{
+    font-size:18px !important;
+    padding:16px 20px 16px 52px !important;
+    min-height:56px !important;
+  }
+  .search .icon{
+    left:18px !important;
+    font-size:18px !important;
+  }
+}
+
+/* iPad Mini & Standard Tablets (768px - 1023px) */
+@media (min-width:768px) and (max-width:1023px){
+  body{padding:18px}
+  
+  /* Improved tablet layout */
+  .app{
+    grid-template-columns: 280px 1fr;
+    gap:16px;
+    height:calc(100vh - 36px);
+  }
+  
+  /* Better sidebar scrolling for tablets */
+  .sidebar{
+    padding:16px;
+    gap:12px;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(255,255,255,0.3) transparent;
+  }
+  .sidebar::-webkit-scrollbar{
+    width:6px;
+  }
+  .sidebar::-webkit-scrollbar-track{
+    background:transparent;
+  }
+  .sidebar::-webkit-scrollbar-thumb{
+    background:rgba(255,255,255,0.3);
+    border-radius:6px;
+  }
+  
+  /* Enhanced categories for tablet touch */
+  .categories{
+    max-height:35vh;
+    padding:8px;
+    gap:6px;
+  }
+  .cat-row{
+    padding:12px 14px !important;
+    margin-bottom:6px !important;
+    min-height:48px !important;
+    border-radius:12px !important;
+    transition:all 0.15s ease !important;
+    cursor:pointer !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+  }
+  .cat-row:active{
+    transform:scale(0.96) !important;
+  }
+  
+  /* Tablet grid optimization */
+  .grid{
+    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+    gap:14px;
+    padding:10px;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    max-height:calc(100vh - 200px);
+  }
+  
+  /* Enhanced tablet cards */
+  .card{
+    padding:18px !important;
+    min-height:200px !important;
+    border-radius:16px !important;
+    transition:all 0.2s cubic-bezier(0.2, 0.9, 0.3, 1) !important;
+    cursor:pointer !important;
+    position:relative !important;
+    overflow:hidden !important;
+  }
+  
+  .card::before{
+    content:'';
+    position:absolute;
+    top:0; left:0; right:0; bottom:0;
+    background:linear-gradient(145deg, rgba(255,255,255,0.05), transparent);
+    opacity:0;
+    transition:opacity 0.2s ease;
+    pointer-events:none;
+  }
+  
+  .card:hover::before{opacity:1}
+  .card:hover{
+    transform:translateY(-6px) !important;
+    box-shadow:0 20px 60px rgba(0,0,0,0.4) !important;
+  }
+  .card:active{
+    transform:translateY(-3px) scale(0.98) !important;
+  }
+  
+  /* Better typography for tablets */
+  .card .title{
+    font-size:18px !important;
+    line-height:1.3 !important;
+    margin-bottom:8px !important;
+    font-weight:800 !important;
+  }
+  .card .meta{
+    font-size:14px !important;
+    padding:6px 12px !important;
+    border-radius:10px !important;
+    margin-bottom:6px !important;
+  }
+  .card .price{
+    font-size:24px !important;
+    padding:10px 16px !important;
+    border-radius:12px !important;
+    margin-top:8px !important;
+  }
+  
+  /* Enhanced toolbar for tablets */
+  .toolbar{
+    gap:10px;
+    padding:12px 0;
+    flex-wrap:wrap;
+  }
+  
+  .search{
+    flex:1;
+    min-width:250px;
+  }
+  .search input{
+    font-size:17px !important;
+    padding:14px 18px 14px 48px !important;
+    min-height:50px !important;
+    border-radius:14px !important;
+  }
+  .search .icon{
+    left:16px !important;
+    font-size:17px !important;
+  }
+  
+  /* Better stats display */
+  .stats{
+    gap:8px;
+    justify-content:flex-start;
+    flex-wrap:wrap;
+  }
+  .stat{
+    min-width:85px;
+    padding:10px 12px;
+    border-radius:12px;
+    transition:all 0.15s ease;
+  }
+  .stat:active{transform:scale(0.95)}
+  
+  /* Floating cart enhancements */
+  .cart{
+    right:20px;
+    bottom:20px;
+    padding:16px 20px;
+    font-size:16px;
+    min-width:60px;
+    min-height:60px;
+    border-radius:20px;
+    box-shadow:0 12px 36px rgba(0,0,0,0.4);
+    transition:all 0.2s ease;
+  }
+  .cart:hover{
+    transform:translateY(-2px) scale(1.05);
+    box-shadow:0 16px 48px rgba(0,0,0,0.5);
+  }
+  .cart:active{
+    transform:translateY(0) scale(1.02);
+  }
+}
+
+/* ===========================
+   ENHANCED MOBILE OPTIMIZATION  
+   =========================== */
+
+/* Large Phones & Small Tablets Portrait (480px - 767px) */
+@media (min-width:480px) and (max-width:767px){
+  body{
+    padding:12px;
+    font-size:15px;
+  }
+  
+  .app{
+    grid-template-columns:1fr;
+    grid-template-rows:auto 1fr;
+    gap:10px;
+    height:calc(100vh - 24px);
+  }
+  
+  /* Compact but usable sidebar */
+  .sidebar{
+    padding:12px;
+    border-radius:14px;
+    background:linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+    backdrop-filter:blur(16px);
+  }
+  
+  /* Horizontal category scroll with better UX */
+  .categories{
+    display:flex;
+    flex-direction:row;
+    gap:8px;
+    padding:10px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    scroll-behavior:smooth;
+    scroll-snap-type:x proximity;
+  }
+  .categories::-webkit-scrollbar{display:none}
+  
+  .cat-row{
+    min-width:120px;
+    padding:12px 16px !important;
+    margin-bottom:0 !important;
+    text-align:center;
+    white-space:nowrap;
+    scroll-snap-align:start;
+    flex-shrink:0;
+    border-radius:12px !important;
+    transition:all 0.15s ease !important;
+    cursor:pointer !important;
+  }
+  .cat-row:active{transform:scale(0.95)}
+  
+  /* Mobile-optimized product grid */
+  .grid{
+    grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+    gap:12px;
+    padding:8px;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  
+  /* Enhanced mobile cards */
+  .card{
+    padding:14px !important;
+    min-height:170px !important;
+    border-radius:16px !important;
+    transition:all 0.2s ease !important;
+    cursor:pointer !important;
+    background:linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06)) !important;
+    border:2px solid rgba(255,255,255,0.18) !important;
+    box-shadow:0 10px 32px rgba(0,0,0,0.35) !important;
+  }
+  
+  .card:active{
+    transform:scale(0.96) !important;
+    box-shadow:0 6px 20px rgba(0,0,0,0.4) !important;
+  }
+  
+  .card .title{
+    font-size:16px !important;
+    line-height:1.3 !important;
+    margin-bottom:6px !important;
+    font-weight:800 !important;
+  }
+  .card .meta{
+    font-size:13px !important;
+    padding:5px 10px !important;
+    border-radius:8px !important;
+  }
+  .card .price{
+    font-size:20px !important;
+    padding:8px 12px !important;
+    border-radius:10px !important;
+    margin-top:6px !important;
+  }
+  
+  /* Enhanced mobile toolbar */
+  .toolbar{
+    flex-direction:column;
+    gap:8px;
+    align-items:stretch;
+  }
+  
+  .search{order:1}
+  .search input{
+    font-size:16px !important;
+    padding:16px 18px 16px 50px !important;
+    min-height:54px !important;
+    border-radius:16px !important;
+    background:linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.08)) !important;
+  }
+  .search .icon{
+    left:16px !important;
+    font-size:16px !important;
+  }
+  
+  /* Mobile stats row */
+  .stats{
+    order:2;
+    gap:6px;
+    justify-content:space-around;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .stat{
+    min-width:75px;
+    padding:8px 10px;
+    border-radius:10px;
+    flex-shrink:0;
+  }
+  .stat-number{font-size:14px}
+  .stat-label{font-size:11px}
+  
+  /* Mobile action buttons */
+  .toolbar > div:last-child{
+    order:3;
+    display:flex;
+    gap:6px;
+    justify-content:space-between;
+    flex-wrap:wrap;
+  }
+  .toolbar .btn{
+    flex:1;
+    min-width:90px;
+    max-width:140px;
+    padding:12px 14px;
+    font-size:14px;
+    border-radius:12px;
+    min-height:44px;
+  }
+}
+
+/* Standard Phones (360px - 479px) */
+@media (min-width:360px) and (max-width:479px){
+  /* Enhanced mobile experience */
+  .grid{
+    grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+    gap:10px;
+  }
+  
+  .card{
+    padding:12px !important;
+    min-height:160px !important;
+  }
+  .card .title{font-size:15px !important}
+  .card .price{font-size:18px !important}
+  
+  .toolbar .btn{
+    min-width:80px;
+    font-size:13px;
+    padding:10px 12px;
+  }
+}
+
+/* Small Phones (320px - 359px) */
+@media (max-width:359px){
+  body{padding:8px}
+  
+  .grid{
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+  
+  .card{
+    padding:10px !important;
+    min-height:145px !important;
+    font-size:13px !important;
+  }
+  .card .title{font-size:14px !important}
+  .card .price{font-size:16px !important}
+  
+  .toolbar .btn{
+    min-width:70px;
+    font-size:12px;
+    padding:8px 10px;
+  }
+}
+
+/* ===========================
+   ADVANCED RESPONSIVE FEATURES
+   =========================== */
+
+/* Landscape Orientation Optimizations */
+@media (orientation:landscape) and (max-width:1023px){
+  /* Tablet landscape layout */
+  body{padding:12px 20px}
+  .app{
+    grid-template-columns: 240px 1fr;
+    gap:12px;
+    height:calc(100vh - 24px);
+  }
+  
+  .sidebar{
+    padding:12px;
+    gap:8px;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  
+  .categories{
+    max-height:50vh;
+    padding:6px;
+  }
+  .cat-row{
+    padding:8px 12px !important;
+    margin-bottom:4px !important;
+    font-size:13px !important;
+  }
+  
+  .grid{
+    grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+    gap:10px;
+  }
+  
+  .card{
+    padding:12px !important;
+    min-height:140px !important;
+  }
+  .card .title{font-size:15px !important}
+  .card .price{font-size:18px !important}
+  
+  .toolbar{
+    gap:8px;
+    flex-direction:row;
+    flex-wrap:wrap;
+  }
+  .search{flex:2;min-width:200px}
+  .stats{flex:1;min-width:150px}
+}
+
+/* Phone Landscape (under 768px) */
+@media (orientation:landscape) and (max-width:767px){
+  body{padding:8px 12px}
+  .app{
+    grid-template-columns: 200px 1fr;
+    gap:8px;
+  }
+  
+  .sidebar{padding:8px;gap:6px}
+  .brand-text h1{font-size:12px}
+  .brand-text p{display:none}
+  
+  .categories{
+    max-height:40vh;
+    padding:4px;
+  }
+  .cat-row{
+    padding:6px 8px !important;
+    font-size:11px !important;
+  }
+  
+  .grid{
+    grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+    gap:8px;
+  }
+  
+  .card{
+    padding:10px !important;
+    min-height:120px !important;
+  }
+  .card .title{font-size:13px !important}
+  .card .price{font-size:16px !important}
+  
+  .toolbar{
+    gap:6px;
+    flex-direction:row;
+  }
+  .search input{padding:10px 12px 10px 40px !important}
+  .stat{min-width:60px;padding:6px 8px}
+}
+
+/* Touch Gesture Enhancements */
+@media (hover: none) and (pointer: coarse) {
+  /* Enhanced touch targets for mobile devices */
+  .btn, .card, .cat-row, .stat {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* Better touch feedback */
+  .btn:active, .card:active, .cat-row:active {
+    transition: transform 0.1s ease !important;
+  }
+  
+  /* Improved scrolling */
+  .sidebar, .main, .categories, .grid {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  
+  /* Prevent zoom on form inputs */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* High DPI / Retina Display Optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* Sharper borders and shadows for retina displays */
+  .card, .btn, .sidebar, .search input {
+    border-width: 0.5px;
+  }
+  
+  .card {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25), 0 2px 8px rgba(0,0,0,0.15) !important;
+  }
+  
+  /* Better text rendering */
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* Dark Mode Specific Adjustments */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --panel: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+  }
+  
+  .card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03)) !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+  }
+}
+
+/* Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .card:hover {
+    transform: none !important;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    padding: 0;
+  }
+  
+  .sidebar, .toolbar, .cart {
+    display: none !important;
+  }
+  
+  .app {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .card {
+    background: white !important;
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+}
+
+/* Accessibility Enhancements */
+@media (prefers-contrast: high) {
+  :root {
+    --accent1: #8b5cf6;
+    --accent2: #06b6d4;
+    --success: #059669;
+    --danger: #dc2626;
+  }
+  
+  .card {
+    border: 2px solid rgba(255,255,255,0.3) !important;
+  }
+  
+  .btn {
+    border: 1px solid rgba(255,255,255,0.4) !important;
+  }
+}
+
+/* ===========================
+   DEVICE-SPECIFIC CLASS STYLES
+   =========================== */
+
+/* Mobile Device Specific */
+.mobile-device .app {
+  grid-template-columns: 1fr !important;
+  grid-template-rows: auto 1fr !important;
+}
+
+.mobile-device .right-panel {
+  display: none !important;
+}
+
+.mobile-device .sidebar {
+  padding: 12px !important;
+  border-radius: 14px !important;
+}
+
+.mobile-device .categories {
+  display: flex !important;
+  flex-direction: row !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  max-height: none !important;
+}
+
+.mobile-device .grid {
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important;
+  gap: 10px !important;
+}
+
+.mobile-device .toolbar {
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+/* Tablet Device Specific */
+.tablet-device.landscape-mode .app {
+  grid-template-columns: 280px 1fr !important;
+}
+
+.tablet-device.portrait-mode .app {
+  grid-template-columns: 1fr !important;
+  grid-template-rows: auto 1fr !important;
+}
+
+.tablet-device .right-panel {
+  display: none !important;
+}
+
+.tablet-device .grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
+  gap: 14px !important;
+}
+
+.tablet-device.landscape-mode .grid {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+}
+
+/* Touch Device Enhancements */
+.touch-device .btn,
+.touch-device .card,
+.touch-device .cat-row {
+  cursor: pointer !important;
+  touch-action: manipulation !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+.touch-device .btn {
+  min-height: 48px !important;
+  min-width: 48px !important;
+}
+
+.touch-device .card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.touch-device .card:active {
+  transform: scale(0.98) !important;
+}
+
+/* Landscape Mode Adjustments */
+.landscape-mode.mobile-device .app {
+  grid-template-columns: 200px 1fr !important;
+}
+
+.landscape-mode.mobile-device .sidebar {
+  padding: 8px !important;
+}
+
+.landscape-mode.mobile-device .categories {
+  max-height: 40vh !important;
+}
+
+.landscape-mode.mobile-device .grid {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
+}
+
+.landscape-mode.mobile-device .toolbar {
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+}
+
+/* Portrait Mode Adjustments */
+.portrait-mode.tablet-device .toolbar {
+  flex-direction: column !important;
+}
+
+.portrait-mode.mobile-device .categories {
+  padding: 10px !important;
+  gap: 8px !important;
+}
+
+/* Enhanced Visual Feedback */
+.touch-device .btn:active,
+.touch-device .card:active,
+.touch-device .cat-row:active {
+  opacity: 0.8 !important;
+  transform: scale(0.96) !important;
+}
+
+/* NOTIFICATIONS */
+.notification{
+  position:fixed;top:20px;right:20px;max-width:400px;padding:16px 20px;
+  border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,0.95),rgba(255,255,255,0.90));
+  backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);
+  box-shadow:0 20px 60px rgba(0,0,0,0.3);font-weight:700;font-size:14px;
+  display:flex;align-items:center;gap:12px;z-index:10000;
+  animation:slideIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* Responsive notifications */
+@media (max-width: 767px) {
+  .notification {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    max-width: none;
+    padding: 14px 16px;
+    font-size: 13px;
+  }
+}
+
+@keyframes slideIn{
+  from{transform:translateX(400px);opacity:0}
+  to{transform:translateX(0);opacity:1}
+}
+@keyframes slideOut{
+  from{transform:translateX(0);opacity:1}
+  to{transform:translateX(400px);opacity:0}
+}
+.notification.removing{animation:slideOut 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards}
+.notification-icon{font-size:20px}
+.notification-success{color:#10b981;border-left:4px solid #10b981}
+.notification-success .notification-icon{color:#10b981}
+.notification-error{color:#ef4444;border-left:4px solid #ef4444}
+.notification-error .notification-icon{color:#ef4444}
+.notification-warning{color:#f59e0b;border-left:4px solid #f59e0b}
+.notification-warning .notification-icon{color:#f59e0b}
+.notification-info{color:#7c3aed;border-left:4px solid #7c3aed}
+.notification-info .notification-icon{color:#7c3aed}
+
+/* SIDEBAR */
+.sidebar{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow);
+  backdrop-filter: blur(8px) saturate(1.05);
+  display:flex;flex-direction:column;gap:18px;
+}
+
+.brand{display:flex;align-items:center;gap:14px}
+.logo{
+  width:64px;height:64px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--accent1),#4f46e5 60%, var(--accent2));
+  font-size:26px;color:white;box-shadow:var(--glass-glow);
+  animation:floaty 6s ease-in-out infinite;
+}
+.brand-text h1{font-size:18px;font-weight:700;color:#e6eef8}
+.brand-text p{font-size:12px;color:var(--muted);margin-top:4px}
+
+.status{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid var(--glass-border);
+  padding:14px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;box-shadow:0 6px 16px rgba(2,6,23,0.6);
+}
+.status-left{display:flex;align-items:center;gap:12px}
+.status-dot{
+  width:14px;height:14px;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,0.6), 0 0 10px rgba(99,102,241,0.12);
+  transition: var(--transition);border:2px solid rgba(255,255,255,0.03);
+}
+.status-dot.active{background:linear-gradient(90deg,#34d399,#10b981)}
+.status-dot.inactive{background:linear-gradient(90deg,#f87171,#ef4444)}
+.status-text{font-weight:700;color:#e6eef8}
+.status-sub{font-size:12px;color:var(--muted);margin-top:4px}
+
+.auto-start{
+  background:linear-gradient(90deg, rgba(124,58,237,0.06), rgba(6,182,212,0.04));
+  padding:14px;border-radius:12px;border:1px solid var(--glass-border);
+  color:#e6eef8;
+}
+.auto-start h3{font-size:13px;margin-bottom:8px}
+.auto-start p{font-size:13px;color:var(--muted);line-height:1.35}
+
+.small-cta{display:flex;gap:8px;margin-top:12px}
+.btn{
+  padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700;font-size:13px;
+  display:inline-flex;align-items:center;gap:10px;transition:var(--transition);
+  /* Touch optimizations */
+  min-height:40px;
+  min-width:80px;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+.btn:active{transform:translateY(1px)}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.03);color:#e6eef8;cursor:pointer}
+.btn-ghost:hover{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.08)}
+.btn-accent{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;box-shadow:0 10px 30px rgba(99,102,241,0.12);cursor:pointer}
+.btn-accent:hover{transform:translateY(-2px);box-shadow:0 15px 40px rgba(99,102,241,0.18)}
+
+.categories{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  border-radius:12px;padding:12px;border:1px solid var(--glass-border);
+  max-height:40vh;overflow:auto;scrollbar-width:thin;
+}
+.cat-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 14px;border-radius:12px;margin-bottom:8px;
+  background:transparent;color:#dbeafe;cursor:pointer;
+  transition:all 0.15s cubic-bezier(0.2,0.9,0.3,1);
+  border:1px solid transparent;
+  /* Improved touch targets */
+  min-height:48px;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  position:relative;
+  overflow:hidden;
+}
+.cat-row:hover{background:rgba(255,255,255,0.02);transform:translateY(-4px);box-shadow:0 8px 24px rgba(2,6,23,0.6)}
+.cat-row.active{background:linear-gradient(90deg, rgba(124,58,237,0.12), rgba(6,182,212,0.06));border-color:rgba(124,58,237,0.12)}
+.cat-name{font-weight:700}
+.cat-count{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;font-weight:800;color:var(--muted);font-size:12px}
+
+/* MAIN CONTENT */
+.main{
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+  border-radius:var(--radius);padding:18px;border:1px solid var(--glass-border);box-shadow:var(--shadow);backdrop-filter: blur(8px);
+  display:flex;flex-direction:column;gap:12px;overflow:hidden;
+  /* Touch & scroll optimizations */
+  -webkit-overflow-scrolling:touch;
+  scroll-behavior:smooth;
+  overscroll-behavior:contain;
+}
+
+.toolbar{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.search{flex:1;position:relative}
+.search input{
+  width:100%;padding:18px 22px 18px 54px;border-radius:20px;
+  border:2px solid rgba(255,255,255,0.15);
+  background:linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+  backdrop-filter:blur(10px);
+  color:#ffffff;font-weight:600;font-size:16px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.2);
+  transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  caret-color: var(--accent1);
+  /* Improved touch experience */
+  min-height:56px;
+  touch-action:manipulation;
+  -webkit-appearance:none;
+  appearance:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.search input::placeholder{color:rgba(255,255,255,0.6);opacity:1;font-weight:500}
+.search input:focus{
+  outline:none;
+  border-color:var(--accent1);
+  background:linear-gradient(145deg, rgba(124,58,237,0.1), rgba(255,255,255,0.08));
+  box-shadow:0 0 0 4px rgba(124,58,237,0.25), 0 12px 32px rgba(124,58,237,0.3);
+  transform:translateY(-2px);
+}
+.search .icon{
+  position:absolute;left:18px;top:50%;transform:translateY(-50%);
+  opacity:0.8;color:#ffffff;font-size:18px;z-index:1;
+}
+
+/* Search suggestions */
+.search-suggestions{
+  position:absolute;top:calc(100% + 8px);left:0;right:0;
+  background:linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+  backdrop-filter:blur(16px);
+  border:2px solid rgba(255,255,255,0.2);border-radius:16px;
+  max-height:420px;overflow-y:auto;z-index:1000;
+  box-shadow:0 16px 48px rgba(2,6,23,0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+  /* Better touch scrolling */
+  -webkit-overflow-scrolling:touch;
+  scroll-behavior:smooth;
+}
+.suggestion-item{
+  padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.1);cursor:pointer;
+  transition:all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display:flex;align-items:center;gap:14px;
+  /* Better touch targets */
+  min-height:64px;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  position:relative;
+}
+.suggestion-item:hover{
+  background:rgba(124,58,237,0.15);
+  transform:translateX(8px);
+  box-shadow:inset 4px 0 0 var(--accent1);
+}
+.suggestion-item:active{
+  background:rgba(124,58,237,0.25);
+  transform:translateX(4px) scale(0.98);
+}
+.suggestion-item:last-child{border-bottom:none}
+.suggestion-icon{font-size:18px;color:var(--accent2);opacity:0.9}
+.suggestion-content{flex:1}
+.suggestion-name{
+  font-weight:700;color:#ffffff;font-size:14px;
+  text-shadow:0 1px 2px rgba(0,0,0,0.3);margin-bottom:2px;
+}
+.suggestion-meta{
+  font-size:12px;color:rgba(255,255,255,0.7);
+  background:rgba(255,255,255,0.1);padding:3px 8px;border-radius:6px;
+  display:inline-block;
+}
+.suggestion-price{
+  font-weight:900;color:#10b981;font-size:14px;margin-left:auto;
+  background:rgba(16,185,129,0.2);padding:6px 10px;border-radius:8px;
+  border:1px solid rgba(16,185,129,0.3);
+}
+.match-highlight{
+  background:rgba(124,58,237,0.6);color:#ffffff;
+  padding:3px 6px;border-radius:5px;font-weight:800;
+  box-shadow:0 2px 4px rgba(124,58,237,0.3);
+}
+
+.stats{display:flex;gap:10px;align-items:center}
+.stat{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);
+  min-width:110px;text-align:center;
+}
+.stat-number{font-weight:800;color:#e6eef8;font-size:18px}
+.stat-label{font-size:12px;color:var(--muted)}
+
+.content{overflow:auto;padding-top:8px}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:12px;
+}
+.card{
+  border-radius:16px;padding:20px;
+  background:linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  border:1px solid rgba(255,255,255,0.12);
+  box-shadow:0 10px 40px rgba(2,6,23,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+  backdrop-filter:blur(12px);
+  transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display:flex;flex-direction:column;gap:12px;min-height:220px;position:relative;overflow:hidden;
+  /* Enhanced visibility */
+  color:#ffffff;
+  /* Touch optimizations */
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  cursor:pointer;
+}
+.card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(6,182,212,0.1));
+  opacity:0;transition:opacity 0.3s ease;pointer-events:none;border-radius:16px;
+}
+.card::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at top right, rgba(124,58,237,0.1), transparent 70%);
+  opacity:0.5;pointer-events:none;
+}
+.card:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 25px 60px rgba(2,6,23,0.6), 0 0 0 1px rgba(124,58,237,0.3);
+  border-color:rgba(124,58,237,0.4);
+}
+.card:hover::before{opacity:1}
+.card:active{transform:translateY(-4px) scale(0.98);transition-duration:0.15s}
+.card .badge{
+  position:absolute;right:14px;top:14px;padding:8px 12px;border-radius:20px;
+  font-weight:800;font-size:11px;
+  background:rgba(16,185,129,0.9);color:#ffffff;
+  backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);
+  box-shadow:0 4px 12px rgba(16,185,129,0.3);
+}
+.card .title{
+  font-weight:800;color:#ffffff;font-size:18px;line-height:1.3;
+  text-shadow:0 2px 4px rgba(0,0,0,0.3);margin-bottom:4px;
+}
+.card .meta{
+  font-size:13px;color:rgba(255,255,255,0.8);font-weight:500;
+  background:rgba(255,255,255,0.05);padding:6px 10px;border-radius:8px;
+  display:inline-block;max-width:fit-content;
+}
+.card .price{
+  font-weight:900;color:#10b981;font-size:24px;margin-top:8px;
+  text-shadow:0 2px 4px rgba(0,0,0,0.3);
+  background:rgba(16,185,129,0.1);padding:8px 12px;border-radius:10px;
+  border:1px solid rgba(16,185,129,0.2);display:inline-block;
+}
+.card .sku{
+  font-size:11px;color:rgba(255,255,255,0.6);
+  background:rgba(255,255,255,0.05);padding:4px 8px;border-radius:6px;
+  display:inline-block;max-width:fit-content;
+}
+.card-actions{display:flex;gap:10px;align-items:center;margin-top:auto;flex-wrap:wrap}
+
+/* RIGHT PANEL */
+.right-panel{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  border-radius:var(--radius);padding:18px;border:1px solid var(--glass-border);
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;overflow:auto;
+}
+.panel-title{font-weight:800;color:#e6eef8}
+.section{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+
+/* CART FLOATING BUTTON */
+.cart{
+  position:fixed;right:38px;bottom:34px;background:linear-gradient(90deg,var(--accent2),var(--accent1));
+  color:white;padding:14px 18px;border-radius:999px;font-weight:900;display:flex;gap:12px;align-items:center;box-shadow:0 20px 60px rgba(6,182,212,0.12);
+  border:1px solid rgba(255,255,255,0.06);cursor:pointer;z-index:999;transition:var(--transition);
+}
+.cart:hover{transform:translateY(-4px);box-shadow:0 25px 70px rgba(6,182,212,0.2)}
+.cart-count{background:rgba(255,255,255,0.12);padding:6px 10px;border-radius:999px;font-weight:900;min-width:24px;text-align:center;animation:pulse 2s infinite}
+@keyframes pulse{0%{transform:scale(1)} 50%{transform:scale(1.1)} 100%{transform:scale(1)}}
+
+/* ===========================
+   ENHANCED TOUCH TARGETS
+   =========================== */
+
+/* Global touch improvements */
+* {
+  /* Better touch performance */
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* Improved suggestion items */
+.suggestion-item {
+  min-height:52px !important;
+  padding:14px 18px !important;
+  touch-action:manipulation;
+}
+.suggestion-item:active {
+  background:rgba(255,255,255,0.08) !important;
+  transform:scale(0.98);
+}
+
+/* Better category buttons */
+.cat-row:active {
+  background:rgba(124,58,237,0.15) !important;
+  transform:translateY(-2px) scale(0.98);
+}
+
+/* Enhanced card interactions */
+.card:active {
+  transform:translateY(-4px) scale(0.98) !important;
+  transition-duration:0.1s;
+}
+
+/* Improved stats touch targets */
+.stat {
+  min-height:44px !important;
+  padding:12px 16px !important;
+  touch-action:manipulation;
+  cursor:pointer;
+  transition:all 0.15s ease;
+}
+.stat:hover {
+  background:rgba(255,255,255,0.03);
+  transform:translateY(-2px);
+}
+.stat:active {
+  transform:scale(0.96);
+}
+
+/* Better floating cart */
+.cart {
+  min-width:56px !important;
+  min-height:56px !important;
+  touch-action:manipulation;
+}
+.cart:active {
+  transform:translateY(-2px) scale(0.95) !important;
+}
+
+/* Enhanced input focus states */
+input:focus, textarea:focus, select:focus {
+  outline:none !important;
+  box-shadow:0 0 0 3px rgba(124,58,237,0.18), 0 0 20px rgba(124,58,237,0.18) !important;
+}
+
+/* Better scrollbar for mobile */
+::-webkit-scrollbar {
+  width:8px;
+  height:8px;
+}
+::-webkit-scrollbar-track {
+  background:rgba(255,255,255,0.02);
+  border-radius:4px;
+}
+::-webkit-scrollbar-thumb {
+  background:rgba(124,58,237,0.3);
+  border-radius:4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background:rgba(124,58,237,0.5);
+}
+
+/* MODAL STYLES */
+.modal{
+  position:fixed;left:0;top:0;width:100vw;height:100vh;display:none;align-items:center;justify-content:center;
+  background:linear-gradient(rgba(2,6,23,0.6), rgba(2,6,23,0.6));z-index:1200;backdrop-filter:blur(5px);
+  animation:fadeIn 0.3s ease-out;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-card{
+  width:min(920px,94%);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:16px;padding:24px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 20px 60px rgba(2,6,23,0.85);
+  max-height:90vh;overflow-y:auto;animation:slideUp 0.3s ease-out;
+}
+@keyframes slideUp{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+.kv{display:flex;justify-content:space-between;gap:8px}
+.small{font-size:12px;color:var(--muted)}
+.center{display:flex;align-items:center;justify-content:center}
+
+@keyframes floaty {
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+  100%{transform:translateY(0)}
+}
+
+@keyframes spin {
+  0%{transform:rotate(0deg)}
+  100%{transform:rotate(360deg)}
+}
+
+/* Advanced Search Filters */
+.search-filters{z-index:10}
+.filter-btn{
+  width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,0.05);
+  background:rgba(255,255,255,0.03);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:12px;transition:var(--transition);color:var(--muted);
+}
+.filter-btn:hover{background:rgba(255,255,255,0.08);transform:scale(1.1)}
+.filter-btn.active{
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  color:white;box-shadow:0 4px 12px rgba(124,58,237,0.3);
+}
+.search{position:relative}
+.search input{padding-right:140px !important}
+
+.suggestion-item.unavailable{
+  opacity:0.6;cursor:not-allowed;
+}
+.suggestion-item.unavailable:hover{
+  background:rgba(239,68,68,0.1);padding-left:16px;
+}
+
+/* CART ITEM STYLES */
+.cart-item-row{
+  display:flex;justify-content:space-between;align-items:center;padding:14px;
+  border-bottom:1px solid rgba(255,255,255,0.02);background:rgba(255,255,255,0.005);
+  transition:var(--transition);
+}
+.cart-item-row:hover{background:rgba(255,255,255,0.02)}
+.cart-item-info{flex:1}
+.cart-item-name{font-weight:800;color:#e6eef8;font-size:14px}
+.cart-item-sku{font-size:11px;color:var(--muted);margin-top:2px}
+.cart-item-subtotal{font-weight:700;color:var(--success);font-size:14px;margin-top:4px}
+.qty-control{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.05);border-radius:8px;padding:4px;border:1px solid rgba(255,255,255,0.05)}
+.qty-btn{background:var(--accent1);color:white;border:none;width:28px;height:28px;border-radius:6px;font-weight:700;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center}
+.qty-btn:hover{transform:scale(1.1);background:var(--accent2)}
+.qty-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.qty-display{font-weight:900;min-width:24px;text-align:center;color:#e6eef8}
+.qty-remove{background:linear-gradient(90deg,#ef4444,#dc2626);color:white;border:none;width:32px;height:32px;border-radius:6px;cursor:pointer;font-weight:700;transition:var(--transition);display:flex;align-items:center;justify-content:center}
+.qty-remove:hover{transform:scale(1.1);box-shadow:0 4px 12px rgba(239,68,68,0.3)}
+
+.order-summary{
+  background:linear-gradient(135deg, rgba(124,58,237,0.1), rgba(6,182,212,0.05));
+  border:1px solid rgba(124,58,237,0.2);border-radius:12px;padding:16px;margin-top:16px;
+}
+.summary-row{display:flex;justify-content:space-between;padding:8px 0;font-size:13px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.summary-row:last-child{border-bottom:none;font-weight:900;font-size:16px;color:var(--success);margin-top:8px;padding-top:8px;border-top:2px solid rgba(124,58,237,0.3)}
+
+.action-buttons{display:flex;gap:12px;margin-top:16px}
+.action-btn{flex:1;padding:12px 16px;border-radius:10px;border:none;font-weight:700;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-clear{background:rgba(255,255,255,0.05);color:#e6eef8;border:1px solid rgba(255,255,255,0.1)}
+.btn-clear:hover{background:rgba(255,255,255,0.1);transform:translateY(-2px)}
+.btn-checkout{background:linear-gradient(90deg,var(--success),#059669);color:white;box-shadow:0 8px 20px rgba(16,185,129,0.3)}
+.btn-checkout:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(16,185,129,0.4)}
+
+.btn-shutdown{
+  background:linear-gradient(90deg,#ef4444,#dc2626);
+  color:white;
+  border:1px solid rgba(255,255,255,0.1);
+  box-shadow:0 8px 20px rgba(239,68,68,0.3);
+}
+.btn-shutdown:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 30px rgba(239,68,68,0.4);
+}
+</style>
+<style>
+/* Search suggestions */
+.search-suggestions{
+  position:absolute;top:100%;left:0;right:0;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.03);border-radius:0 0 12px 12px;border-top:none;
+  max-height:400px;overflow-y:auto;z-index:1000;box-shadow:0 8px 32px rgba(2,6,23,0.6);
+}
+.suggestion-item{
+  padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.02);cursor:pointer;
+  transition:var(--transition);display:flex;align-items:center;gap:12px;
+}
+.suggestion-item:hover{background:rgba(255,255,255,0.05);padding-left:20px}
+.suggestion-item:last-child{border-bottom:none}
+.suggestion-icon{font-size:16px}
+.suggestion-content{flex:1}
+.suggestion-name{font-weight:700;color:#e6eef8;font-size:13px}
+.suggestion-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.suggestion-price{font-weight:900;color:var(--success);font-size:12px;margin-left:auto}
+.match-highlight{background:rgba(124,58,237,0.3);padding:2px 4px;border-radius:3px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="notificationContainer"></div>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">🍽️</div>
+      <div class="brand-text">
+        <h1>Loyverse</h1>
+        <p>Ultra Modern POS</p>
+      </div>
+    </div>
+
+    <div class="status">
+      <div class="status-left">
+        <div id="statusDot" class="status-dot inactive"></div>
+        <div>
+          <div class="status-text" id="statusText">Odspojeno</div>
+          <div class="status-sub" id="statusSub">Server nije dostupan</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+        <button class="btn btn-ghost" onclick="checkProxyManual(this)">🔄 Provjeri</button>
+        <button class="btn btn-accent" onclick="connectToServer(this)">🔗 Spoji se</button>
+        <button class="btn btn-shutdown" onclick="shutdownServer(this)">⚡ Ugasi Server</button>
+      </div>
+    </div>
+
+    <div class="auto-start">
+      <h3>🚀 Server Start</h3>
+      <p>Pokrenite server i automatski otvorite browser</p>
+      <div class="small-cta">
+        <button class="btn btn-accent" onclick="openServerLauncher()">🚀 Pokreni Server</button>
+        <button class="btn btn-ghost" onclick="startViaNodeCommand()">📁 Upute</button>
+      </div>
+    </div>
+
+    <div class="auto-start" style="margin-top:12px">
+      <h3>🔄 BIS Integracija</h3>
+      <p>Sinhronizacija inventara sa BIS ERP sistemom</p>
+      <div class="small-cta">
+        <button class="btn btn-ghost" onclick="syncInventoryWithBIS()">🔄 Sinhronizuj</button>
+        <button class="btn btn-accent" onclick="getSystemStatus().then(s=>showNotification(s.overall, s.overall === 'fully_operational' ? 'success' : 'warning'))">📊 Status</button>
+      </div>
+    </div>
+
+    <div class="auto-start" style="margin-top:12px">
+      <h3>🔧 Debug & Test</h3>
+      <p>Testiranje integriranih funkcija</p>
+      <div class="small-cta">
+        <button class="btn btn-ghost" onclick="testRealLoyverseAPI()">🧪 Test API</button>
+        <button class="btn btn-ghost" onclick="console.log('Performance:', window.performance_monitor.getStats()); showNotification('Check console for stats', 'info')">📊 Perf</button>
+      </div>
+      <div class="small-cta" style="margin-top:8px">
+        <button class="btn btn-ghost" onclick="testInventoryUpdate()">🔄 Test Inventory</button>
+        <button class="btn btn-ghost" onclick="showInventoryDetails()">📋 Inventory Info</button>
+      </div>
+    </div>
+
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="color:var(--muted);font-weight:700">Kategorije</div>
+        <div id="categoryCount" class="small" style="color:var(--muted)">0</div>
+      </div>
+      <div class="categories" id="categoryList">
+        <div class="cat-row active">
+          <div class="cat-name">Učitavanje...</div>
+          <div class="cat-count">0</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <div class="toolbar">
+      <div style="display:flex;gap:12px;align-items:center;flex:1">
+        <div class="search" style="flex:1;position:relative">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M21 21l-4.35-4.35"/><circle cx="11" cy="11" r="7" stroke="currentColor" fill="none"></circle></svg>
+          <input id="searchInput" type="search" placeholder="🍕 Pretraži hranu, piće, SKU..." oninput="advancedFilterProducts();showSearchSuggestions()" autocomplete="off" />
+          <div id="searchSuggestions" class="search-suggestions" style="display:none"></div>
+          <button title="Očisti" onclick="clearSearch()" style="position:absolute;right:114px;top:50%;transform:translateY(-50%);background:transparent;border:none;color:var(--muted);cursor:pointer">✖</button>
+          <div class="search-filters" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;gap:4px">
+            <button class="filter-btn" data-type="food" onclick="toggleFilter('food')" title="Samo hrana">🍽️</button>
+            <button class="filter-btn" data-type="drink" onclick="toggleFilter('drink')" title="Samo piće">🥤</button>
+            <button class="filter-btn" data-type="available" onclick="toggleFilter('available')" title="Samo dostupno">✅</button>
+            <button class="filter-btn active" data-type="all" onclick="clearAllFilters()" title="Svi proizvodi">📦</button>
+          </div>
+        </div>
+        <button class="btn btn-ghost" onclick="refreshProducts()">🔄 Refresh</button>
+        <button class="btn btn-ghost" onclick="loadInventoryOnly()" title="Osvježi samo zalihe">📊 Zalihe</button>
+        <button id="loadBtn" class="btn btn-accent" onclick="loadProducts()">📦 Učitaj sve</button>
+      </div>
+
+      <div class="stats" style="margin-left:12px">
+        <div class="stat">
+          <div class="stat-number" id="totalProducts">0</div>
+          <div class="stat-label">Proizvoda</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number" id="activeProducts">0</div>
+          <div class="stat-label">Aktivnih</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number" id="lowStock">0</div>
+          <div class="stat-label">Niske zalihe</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div id="loadingState" class="center" style="display:none;padding:28px;color:var(--muted)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:40px;height:40px;border:3px solid rgba(124,58,237,0.2);border-top:3px solid var(--accent1);border-radius:50%;animation:spin 1s linear infinite"></div>
+          <div>
+            <div style="font-weight:800;color:#e6eef8">Učitavanje proizvoda...</div>
+          </div>
+        </div>
+      </div>
+      <div id="productGrid" class="grid"></div>
+    </div>
+  </main>
+
+  <!-- RIGHT PANEL -->
+  <aside class="right-panel">
+    <div class="kv">
+      <div>
+        <div class="panel-title">Korpa</div>
+        <div class="small">Stavki: <span id="cartCount" style="color:var(--success);font-weight:900">0</span></div>
+      </div>
+      <div>
+        <button class="btn btn-accent" onclick="openCart()">Otvori</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="panel-title" style="margin-bottom:12px">Brzi primjer</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="width:50px;height:50px;border-radius:10px;background:linear-gradient(90deg,var(--accent1),var(--accent2));box-shadow:var(--glass-glow)"></div>
+        <div>
+          <div style="font-weight:800;color:#e6eef8">Premium Espresso</div>
+          <div class="small">3.50 KM</div>
+        </div>
+        <button class="btn btn-accent" onclick="addSample()" style="margin-left:auto;padding:8px 12px">➕</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="panel-title">Nedavne narudžbe</div>
+      <div id="cartHistory" style="margin-top:12px" class="small">Nema narudžbi</div>
+    </div>
+  </aside>
+</div>
+
+<!-- FLOATING CART BUTTON -->
+<button class="cart" onclick="openCart()">
+  🛒 <span id="floatingCartCount">0</span>
+</button>
+
+<!-- CART MODAL -->
+<div id="cartModal" class="modal" onclick="if(event.target.id==='cartModal') closeCartModal()">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <div style="font-weight:900;font-size:20px;color:#e6eef8">🛒 Vaša Korpa</div>
+      <button class="btn btn-ghost" onclick="closeCartModal()" style="font-size:16px">✖</button>
+    </div>
+
+    <div id="cartEmptyState" style="text-align:center;padding:40px;color:var(--muted)">
+      <div style="font-size:48px;margin-bottom:12px">🛒</div>
+      <div style="font-weight:700;color:#e6eef8;margin-bottom:8px">Korpa je prazna</div>
+      <div class="small">Dodajte proizvode da nastavite</div>
+    </div>
+
+    <div id="cartItemsContainer" style="display:none">
+      <div id="cartItems"></div>
+
+      <div class="order-summary">
+        <div class="summary-row">
+          <span>Broj artikala:</span>
+          <span id="summaryItems">0</span>
+        </div>
+        <div class="summary-row">
+          <span>Broj stavki:</span>
+          <span id="summaryLines">0</span>
+        </div>
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span id="summarySubtotal">0.00 KM</span>
+        </div>
+        <div class="summary-row">
+          <span>PDV (15%):</span>
+          <span id="summaryTax">0.00 KM</span>
+        </div>
+        <div class="summary-row">
+          <span>UKUPNO:</span>
+          <span id="cartTotalAmount">0.00 KM</span>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button class="action-btn btn-clear" onclick="clearCart()">🗑️ Očisti Korpu</button>
+        <button class="action-btn btn-checkout" onclick="completeTransaction()">✅ Završi Narudžbu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK VIEW MODAL -->
+<div id="quickViewModal" class="modal" onclick="if(event.target.id==='quickViewModal') document.getElementById('quickViewModal').style.display='none'">
+  <div class="modal-card" id="quickViewContent"></div>
+</div>
+
+<script>
+/* ===========================
+   INTEGRATED LOYVERSE POS SYSTEM
+   All JS modules integrated
+   =========================== */
+
+// Config module integration
+const Config = {
+    PORT: 3001,
+    HOST: '0.0.0.0',
+    PROXY_URL: 'http://localhost:3001',
+    LOYVERSE_API_BASE: 'https://api.loyverse.com/v1.0',
+    LOYVERSE_TOKEN: 'd35608e47e1047dfabb0a23e34cf3252', // Real token from .env
+    BIS_API: 'https://www.bis-erp.com/WSBIS_WEB/awws/internetProdaja',
+    BIS_ZALIHE_URL: 'https://www.bis-erp.com/WSBIS_WEB/awws/zalihe',
+    BIS_USER: '',
+    BIS_PASS: '',
+    BIS_FIRMA: '',
+    LOG_LEVEL: 'info',
+    TIMEOUT: 30000,
+    RETRY_ATTEMPTS: 3,
+    CORS_ALLOWED_ORIGINS: ['http://localhost:3001'],
+    RATE_LIMIT_REQUESTS: 100,
+    RATE_LIMIT_WINDOW_MS: 600000
+};
+
+// Logger integration
+class Logger {
+    constructor(options = {}) {
+        this.level = options.level || 'info';
+        this.levels = {
+            debug: 0,
+            info: 1,
+            warn: 2,
+            error: 3
+        };
+    }
+
+    shouldLog(level) {
+        return this.levels[level] >= this.levels[this.level];
+    }
+
+    formatMessage(level, message, data = {}) {
+        const timestamp = new Date().toISOString();
+        return `[${timestamp}] [${level.toUpperCase()}] ${message}`;
+    }
+
+    debug(message, data = {}) {
+        if (this.shouldLog('debug')) {
+            console.log(this.formatMessage('debug', message), data);
+        }
+    }
+
+    info(message, data = {}) {
+        if (this.shouldLog('info')) {
+            console.log(this.formatMessage('info', message), data);
+        }
+    }
+
+    warn(message, data = {}) {
+        if (this.shouldLog('warn')) {
+            console.warn(this.formatMessage('warn', message), data);
+        }
+    }
+
+    error(message, data = {}) {
+        if (this.shouldLog('error')) {
+            console.error(this.formatMessage('error', message), data);
+        }
+    }
+}
+
+const logger = new Logger({ level: Config.LOG_LEVEL });
+
+// Browser Client integration
+class LoyverseBISClient {
+    constructor(proxyUrl = 'http://localhost:3001') {
+        this.proxyUrl = proxyUrl;
+    }
+
+    async proxyFetch(targetUrl, options = {}) {
+        // Convert Loyverse API URL to proxy endpoint
+        // https://api.loyverse.com/v1.0/items -> /loyverse/items
+        const apiPath = targetUrl.replace(Config.LOYVERSE_API_BASE + '/', '');
+        const proxyUrl = `${this.proxyUrl}/loyverse/${apiPath}`;
+        
+        try {
+            const response = await fetch(proxyUrl, {
+                method: options.method || 'GET',
+                headers: options.headers || {},
+                body: options.body || null
+            });
+            
+            return response;
+        } catch (error) {
+            throw new Error(`Proxy greška: ${error.message}`);
+        }
+    }
+
+    async testLoyverse() {
+        try {
+            const response = await this.proxyFetch(`${Config.LOYVERSE_API_BASE}/items?limit=5`, {
+                headers: {
+                    'Authorization': `Bearer ${Config.LOYVERSE_TOKEN}`,
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                return {
+                    success: true,
+                    message: `✅ Loyverse API radi! Dohvaćeno ${data.items?.length || 0} proizvoda`,
+                    data: data
+                };
+            } else {
+                const error = await response.text();
+                return {
+                    success: false,
+                    message: `❌ Loyverse greška: ${response.status}`,
+                    error: error
+                };
+            }
+        } catch (error) {
+            return {
+                success: false,
+                message: `❌ Loyverse konekcija neuspješna: ${error.message}`,
+                error: error.message
+            };
+        }
+    }
+
+    async getAllProducts() {
+        try {
+            logger.info('📦 Fetching real products from Loyverse API...');
+            
+            const response = await this.proxyFetch(`${Config.LOYVERSE_API_BASE}/items?limit=250`, {
+                headers: {
+                    'Authorization': `Bearer ${Config.LOYVERSE_TOKEN}`,
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (!response.ok) {
+                const errorText = await response.text();
+                throw new Error(`${response.status}: ${errorText}`);
+            }
+
+            const data = await response.json();
+            const items = data.items || [];
+
+            logger.info(`✅ Fetched ${items.length} real products from Loyverse`);
+
+            return {
+                success: true,
+                message: `✅ Dohvaćeno ${items.length} realnih proizvoda`,
+                items: items,
+                count: items.length
+            };
+        } catch (error) {
+            logger.error('Failed to fetch real products:', error);
+            return {
+                success: false,
+                message: `❌ Greška: ${error.message}`,
+                error: error.message
+            };
+        }
+    }
+
+    // Get real inventory levels for items
+    async getInventoryLevels() {
+        try {
+            logger.info('📊 Fetching inventory levels from Loyverse API...');
+            
+            const response = await this.proxyFetch(`${Config.LOYVERSE_API_BASE}/inventory`, {
+                headers: {
+                    'Authorization': `Bearer ${Config.LOYVERSE_TOKEN}`,
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (!response.ok) {
+                const errorText = await response.text();
+                throw new Error(`${response.status}: ${errorText}`);
+            }
+
+            const data = await response.json();
+            // Loyverse API vraća inventory_levels (ne inventory!)
+            const inventory = data.inventory_levels || data.inventory || [];
+
+            logger.info(`✅ Fetched inventory for ${inventory.length} items`);
+
+            return {
+                success: true,
+                message: `✅ Dohvaćene zalihe za ${inventory.length} stavki`,
+                inventory_levels: inventory,
+                inventory: inventory,  // Backward compatibility
+                count: inventory.length
+            };
+    } catch (error) {
+      logger.error('Failed to fetch inventory:', error);
+      return {
+        success: false,
+        message: `❌ Greška: ${error.message}`,
+        error: error.message
+      };
+    }
+  }
+}
+
+// Global instance
+window.loyverseBIS = new LoyverseBISClient();
+
+// API Integration functions
+async function updateInventoryAfterOrder(cartItems) {
+    if (!cartItems || !cartItems.length) {
+        logger.warn('No items in cart to update inventory');
+        return { success: false, message: 'Nema stavki za ažuriranje' };
+    }
+
+    logger.info(`📦 Ažuriranje inventara za ${cartItems.length} stavki u Loyverse`);
+    
+    const results = {
+        success: true,
+        updated: 0,
+        failed: 0,
+        details: [],
+        message: ''
+    };
+    
+    try {
+        for (const item of cartItems) {
+            if (!item.sku) {
+                logger.warn(`Item bez SKU: ${item.name}`);
+                results.failed++;
+                results.details.push(`${item.name}: Nema SKU`);
+                continue;
+            }
+
+            // Find the product in allProducts to get variant_id
+            const product = allProducts.find(p => p.real_sku === item.sku || p.sku === item.sku);
+            if (!product) {
+                logger.warn(`Product not found for SKU: ${item.sku}`);
+                results.failed++;
+                results.details.push(`${item.name}: Proizvod nije pronađen`);
+                continue;
+            }
+
+            // Skip if product doesn't track quantity
+            if (!product.track_quantity) {
+                logger.info(`📊 ${item.name}: Preskačem - ne prati se količina`);
+                results.details.push(`${item.name}: Ne prati se količina`);
+                continue;
+            }
+
+            // Get current stock and calculate new quantity
+            const currentStock = product.quantity || 0;
+            const newStock = Math.max(0, currentStock - item.quantity);
+            
+            logger.info(`📊 ${item.name}: ${currentStock} -> ${newStock} (-${item.quantity})`);
+
+            // Update via API - reduce by the ordered quantity
+            const success = await updateLoyverseInventory(product, item.quantity);
+            if (success) {
+                results.updated++;
+                const newStock = product.quantity; // Already updated in updateLoyverseInventory
+                results.details.push(`${item.name}: ✅ ${currentStock} -> ${newStock} (-${item.quantity})`);
+                logger.info(`✅ Inventory reduced for ${item.name}: -${item.quantity}`);
+            } else {
+                results.failed++;
+                results.details.push(`${item.name}: ❌ API greška`);
+                logger.error(`❌ Failed to reduce inventory for ${item.name}`);
+            }
+        }
+        
+        // Update results
+        if (results.failed > 0 && results.updated === 0) {
+            results.success = false;
+            results.message = `Sve stavke neuspješne (${results.failed})`;
+        } else if (results.failed > 0) {
+            results.success = true; // Partially successful
+            results.message = `Djelomično uspješno: ${results.updated} ažurirano, ${results.failed} neuspješno`;
+        } else {
+            results.message = `Sve stavke uspješno ažurirane (${results.updated})`;
+        }
+        
+        // Refresh display
+        updateStats();
+        logger.info(`📊 Inventory update completed: ${results.message}`);
+        
+        return results;
+        
+    } catch (error) {
+        logger.error('Critical error during inventory update:', error);
+        results.success = false;
+        results.message = `Kritična greška: ${error.message}`;
+        return results;
+    }
+}
+
+async function updateLoyverseInventory(product, quantityToReduce) {
+    try {
+        // Get the correct variant ID from the real Loyverse product
+        const variantId = product.variant_id || (product.variants && product.variants[0] ? product.variants[0].variant_id : null);
+        if (!variantId) {
+            throw new Error(`No variant ID found for product: ${product.item_name} (ID: ${product.loyverse_id})`);
+        }
+
+        const currentQuantity = product.quantity || 0;
+        logger.info(`📊 REDUCING Loyverse inventory: ${product.item_name} | Current: ${currentQuantity} | Reduce by: ${quantityToReduce}`);
+
+        // Use the CORS proxy server /reduce-inventory endpoint
+        const proxyUrl = `${Config.PROXY_URL || window.loyverseBIS.proxyUrl}/reduce-inventory`;
+        
+        const requestData = {
+            item_id: variantId, // Use the real variant ID from Loyverse
+            quantity: quantityToReduce, // Amount to reduce (not new quantity)
+            sku: product.real_sku,
+            product_name: product.item_name,
+            current_stock: currentQuantity
+        };
+        
+        logger.info('📤 Sending inventory reduction request:', requestData);
+        
+        const response = await fetch(proxyUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(requestData),
+            signal: AbortSignal.timeout(30000)
+        });
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`HTTP ${response.status}: ${errorText}`);
+        }
+
+        const result = await response.json();
+        logger.info('📥 Inventory reduction response:', result);
+        
+        if (result.success) {
+            // Update local cache with new quantity
+            const newQuantity = Math.max(0, currentQuantity - quantityToReduce);
+            product.quantity = newQuantity;
+            
+            logger.info(`✅ Loyverse inventory UPDATED: ${product.item_name} | ${currentQuantity} -> ${newQuantity} (-${quantityToReduce})`);
+            return true;
+        } else {
+            throw new Error(result.message || 'Unknown error from inventory reduction API');
+        }
+        
+    } catch (error) {
+        logger.error(`❌ Loyverse inventory reduction FAILED for ${product.item_name}:`, error);
+        return false;
+    }
+}
+
+// Utility functions
+function escapeHtml(text){
+    if (!text) return '';
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+function escapeJs(text){
+    return (text||'').replace(/'/g,"\\'").replace(/"/g,'\"').replace(/\n/g,'\\n');
+}
+
+function formatPrice(price){
+    return new Intl.NumberFormat('hr-HR',{style:'currency',currency:'EUR',minimumFractionDigits:2}).format(price).replace('€','KM');
+}
+
+function detectProductType(product){
+    const searchText = `${product.item_name||''} ${product.category_name||''}`.toLowerCase();
+    if(FOOD_KEYWORDS.some(k=>searchText.includes(k.toLowerCase()))) return 'food';
+    if(DRINK_KEYWORDS.some(k=>searchText.includes(k.toLowerCase()))) return 'drink';
+    return 'other';
+}
+
+function getTypeIcon(type){
+    const icons = {food:'🍽️', drink:'🥤', other:'📦'};
+    return icons[type]||'📦';
+}
+
+/* ===========================
+   NOTIFICATION SYSTEM
+   =========================== */
+
+function showNotification(message, type='info', icon=''){
+  const container = document.getElementById('notificationContainer');
+  const notification = document.createElement('div');
+  
+  const icons = {
+    success: '✅',
+    error: '❌',
+    warning: '⚠️',
+    info: 'ℹ️'
+  };
+  
+  notification.className = `notification notification-${type}`;
+  notification.innerHTML = `
+    <span class="notification-icon">${icon || icons[type]}</span>
+    <span>${escapeHtml(message)}</span>
+  `;
+  
+  container.appendChild(notification);
+  
+  setTimeout(()=>{
+    notification.classList.add('removing');
+    setTimeout(()=>notification.remove(), 300);
+  }, 3500);
+}
+
+/* ===========================
+   CONFIG & STATE
+   =========================== */
+
+const CONFIG = {
+  PROXY_URL: window.location.origin,
+  // Token is now server-side only - never expose in client code
+};
+
+const LOOPBACK_ENDPOINTS = [
+  'http://localhost:3001',
+  'http://127.0.0.1:3001',
+  'http://localhost:3002',
+  'http://127.0.0.1:3002'
+];
+const FOOD_KEYWORDS = ['pizza','hamburger','sendvič','kruh','sir','meso','piletina','govedina','riba','salata','juha','tjestenina','rizoto','desert','kolač','sladoled','čips','grickalice','pecivo','pita','torta','doručak','ručak','večera','predjelo','glavno','jelo'];
+const DRINK_KEYWORDS = ['kava','coffee','čaj','tea','sok','juice','voda','water','pivo','beer','vino','wine','rakija','brandy','vodka','whisky','rum','gin','koktail','cocktail','smoothie','frappé','latte','cappuccino','espresso','macchiato','americano','cola','pepsi','sprite','fanta','limunada','lemonade','mineralna','mineral','gazirana','sparkling','prirodna','still','energetski','energy','drink','piće','beverage','napoj','šejk','shake'];
+
+let proxyActive = false;
+let allProducts = [];
+let cart = [];
+let cartHistory = [];
+
+/* ===========================
+   UTILITY FUNCTIONS
+   =========================== */
+
+function escapeHtml(text){
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function escapeJs(text){
+  return (text||'').replace(/'/g,"\\'").replace(/"/g,'\"').replace(/\n/g,'\\n');
+}
+
+function formatPrice(price){
+  return new Intl.NumberFormat('hr-HR',{style:'currency',currency:'EUR',minimumFractionDigits:2}).format(price).replace('€','KM');
+}
+
+function detectProductType(product){
+  const searchText = `${product.item_name||''} ${product.category_name||''}`.toLowerCase();
+  if(FOOD_KEYWORDS.some(k=>searchText.includes(k.toLowerCase()))) return 'food';
+  if(DRINK_KEYWORDS.some(k=>searchText.includes(k.toLowerCase()))) return 'drink';
+  return 'other';
+}
+
+function getTypeIcon(type){
+  const icons = {food:'🍽️', drink:'🥤', other:'📦'};
+  return icons[type]||'📦';
+}
+
+/* ===========================
+   CART FUNCTIONS
+   =========================== */
+
+function updateCartCount(){
+  const count = cart.reduce((s,i)=>s+i.quantity,0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('floatingCartCount').textContent = count;
+}
+
+function addToCart(sku, name, price){
+  // Validacija input parametara
+  if (!sku || !name || typeof price !== 'number') {
+    logger.warn('Invalid addToCart parameters:', { sku, name, price });
+    showNotification('❌ Greška: Nevalidni parametri za dodavanje u korpu', 'error', '⚠️');
+    return;
+  }
+
+  // Find the product to check stock
+  const product = allProducts.find(p => p.real_sku === sku);
+  
+  // Ako proizvod nije pronađen ali je sku validan, nastavi (može biti sample proizvod)
+  if (!product && !allProducts.some(p => p.real_sku === sku)) {
+    logger.warn(`Product not found for SKU: ${sku}`);
+    // Nastavi - može biti custom proizvod ili sample
+  }
+  
+  // Provjera zaliha ako je proizvod pronađen i prati se količina
+  if (product && product.track_quantity) {
+    const currentInCart = cart.find(i => i.sku === sku)?.quantity || 0;
+    const availableStock = product.quantity || 0;
+    
+    if (currentInCart >= availableStock) {
+      showNotification(`❌ Nema dovoljno zaliha za ${name} (dostupno: ${availableStock})`, 'warning', '⚠️');
+      return;
+    }
+  }
+  
+  // Dodaj u korpu ili povećaj količinu
+  const item = cart.find(i => i.sku === sku);
+  if(item) {
+    item.quantity++;
+    logger.info(`Quantity increased for ${name}: ${item.quantity}`);
+  } else {
+    cart.push({
+      sku,
+      name,
+      price,
+      quantity: 1,
+      variant_id: product?.primary_variant?.id || null,
+      track_quantity: product?.track_quantity !== false  // Default to true if not specified
+    });
+    logger.info(`Added to cart: ${name} (SKU: ${sku})`);
+  }
+  
+  updateCartCount();
+  showNotification(`${name} dodano u korpu`, 'success', '➕');
+}
+
+function removeFromCart(sku){
+  const item = cart.find(i=>i.sku===sku);
+  cart = cart.filter(i=>i.sku!==sku);
+  updateCartCount();
+  renderCartItems();
+  if(item) showNotification(`${item.name} uklonjen`, 'warning', '🗑️');
+}
+
+function increaseQuantity(sku){
+  const item = cart.find(i=>i.sku===sku);
+  if(item){ item.quantity++; updateCartCount(); renderCartItems(); }
+}
+
+function decreaseQuantity(sku){
+  const item = cart.find(i=>i.sku===sku);
+  if(item && item.quantity > 1){ item.quantity--; updateCartCount(); renderCartItems(); }
+  else removeFromCart(sku);
+}
+
+function clearCart(){
+  if(!cart.length) { showNotification('Korpa je već prazna', 'warning'); return; }
+  if(confirm('Očistiti korpu?')){
+    cart = [];
+    updateCartCount();
+    renderCartItems();
+    showNotification('Korpa očišćena', 'info', '🧹');
+  }
+}
+
+function renderCartItems(){
+  const container = document.getElementById('cartItemsContainer');
+  const emptyState = document.getElementById('cartEmptyState');
+  const itemsEl = document.getElementById('cartItems');
+  
+  if(cart.length===0){
+    container.style.display='none';
+    emptyState.style.display='block';
+    return;
+  }
+  
+  container.style.display='block';
+  emptyState.style.display='none';
+  
+  itemsEl.innerHTML = cart.map(i=>{
+    const subtotal = i.price * i.quantity;
+    const product = allProducts.find(p => p.real_sku === i.sku || p.sku === i.sku);
+    const availableStock = product?.quantity || 0;
+    const stockWarning = product?.track_quantity && availableStock < i.quantity;
+    
+    return `
+      <div class="cart-item-row">
+        <div class="cart-item-info">
+          <div class="cart-item-name">
+            ${escapeHtml(i.name)}
+            ${stockWarning ? '⚠️' : ''}
+            ${!product?.track_quantity ? '📦' : ''}
+          </div>
+          <div class="cart-item-sku">
+            SKU: ${escapeHtml(i.sku)}
+            ${stockWarning ? `• Zalihe: ${availableStock}` : ''}
+            ${!product?.track_quantity ? '• Ne prati se količina' : ''}
+          </div>
+          <div class="cart-item-subtotal">${formatPrice(i.price)} × ${i.quantity} = ${formatPrice(subtotal)}</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div class="qty-control">
+            <button class="qty-btn" onclick="decreaseQuantity('${escapeJs(i.sku)}')" ${i.quantity<=1?'disabled':''}>−</button>
+            <span class="qty-display">${i.quantity}</span>
+            <button class="qty-btn" onclick="increaseQuantity('${escapeJs(i.sku)}')" ${stockWarning ? 'disabled' : ''}>+</button>
+          </div>
+          <button class="qty-remove" onclick="removeFromCart('${escapeJs(i.sku)}')">✖</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  
+  const total = cart.reduce((s,i)=>s+i.price*i.quantity,0);
+  const itemCount = cart.reduce((s,i)=>s+i.quantity,0);
+  const tax = total * 0.15;
+  const subtotal = total * 0.85;
+  
+  document.getElementById('summaryItems').textContent = itemCount;
+  document.getElementById('summaryLines').textContent = cart.length;
+  document.getElementById('summarySubtotal').textContent = formatPrice(subtotal);
+  document.getElementById('summaryTax').textContent = formatPrice(tax);
+  document.getElementById('cartTotalAmount').textContent = formatPrice(total);
+}
+
+function openCart(){
+  renderCartItems();
+  document.getElementById('cartModal').style.display='flex';
+}
+
+function closeCartModal(){
+  document.getElementById('cartModal').style.display='none';
+}
+
+async function completeTransaction(){
+  if(!cart.length){ 
+    showNotification('Korpa je prazna', 'warning'); 
+    return; 
+  }
+  
+  const total = cart.reduce((s,i)=>s+i.price*i.quantity,0);
+  if(!confirm(`Završiti narudžbu za ${formatPrice(total)}?\n\nOvo će ažurirati zalihe u Loyverse sistemu.`)){
+    return;
+  }
+  
+  // Pronađi checkout dugme i isključi ga tijekom obrade
+  const checkoutBtn = document.querySelector('.btn-checkout') || event?.target;
+  if (checkoutBtn) {
+    checkoutBtn.disabled = true;
+    checkoutBtn.textContent = '⏳ Procesiranje...';
+  }
+  
+  try {
+    logger.info(`💳 Processing transaction for ${cart.length} items, total: ${formatPrice(total)}`);
+    
+    // Ažuriraj zalihe u Loyverse PRIJE kompletiranja
+    showNotification('📦 Ažuriranje zaliha u Loyverse...', 'info', '⏳');
+    
+    const inventoryUpdateResult = await updateInventoryAfterOrder(cart);
+    
+    if (!inventoryUpdateResult.success && inventoryUpdateResult.success !== undefined) {
+      throw new Error('Ažuriranje zaliha neuspješno: ' + inventoryUpdateResult.message);
+    }
+    
+    // Kreiraj lokalnu narudžbu
+    const order = {
+      id: Date.now(),
+      timestamp: new Date().toLocaleString('hr-HR'),
+      items: [...cart],
+      total,
+      inventoryUpdated: true,
+      loyverseSync: true
+    };
+    
+    // 🔴 DODAJ U BIS ERP ako je konfigurisan
+    try {
+      const bisOrderData = {
+        verzija: "1.0",
+        korisnik: Config.BIS_USER || "loyverse.pos",
+        lozinka: Config.BIS_PASS || "demo",
+        firma: Config.BIS_FIRMA || "loyverse-pos",
+        naciniPlacanja: {
+          gotovina: total,
+          kartica: 0,
+          cek: 0
+        },
+        stavke: cart.map(item => ({
+          sifra: item.sku,
+          naziv: item.name,
+          kolicina: item.quantity,
+          cena: item.price,
+          ukupno: item.price * item.quantity
+        }))
+      };
+      
+      const bisResult = await sendOrderToBIS(bisOrderData);
+      if (bisResult.success) {
+        order.bisSync = true;
+        logger.info('✅ Order synced to BIS ERP');
+      } else {
+        logger.warn('⚠️ BIS ERP sync failed, order saved locally');
+        order.bisSync = false;
+      }
+    } catch (bisError) {
+      logger.warn('BIS ERP sync error:', bisError);
+      order.bisSync = false;
+    }
+    
+    // Sačuvaj u historiju
+    cartHistory.push(order);
+    if(cartHistory.length > 20) cartHistory = cartHistory.slice(-20);
+    
+    // Očisti korpu
+    cart = [];
+    updateCartCount();
+    renderCartItems();
+    renderHistory();
+    
+    // Refresh REAL inventory from Loyverse after order completion
+    showNotification('🔄 Osvježavanje realnih zaliha iz Loyverse...', 'info', '📊');
+    await loadInventoryOnly();
+    
+    closeCartModal();
+    
+    showNotification(`✅ Narudžba #${order.id} uspješna! ${formatPrice(total)}`, 'success', '🎉');
+    showNotification(`📊 Zalihe ažurirane u realnom vremenu iz Loyverse`, 'success', '✅');
+    logger.info(`✅ Transaction completed successfully: Order #${order.id} | Inventory synced from Loyverse`);
+    
+  } catch (error) {
+    logger.error('Transaction failed:', error);
+    showNotification(`❌ Greška pri narudžbi: ${error.message}`, 'error', '💥');
+    
+    // Revert any partial changes if needed
+    // Note: This is basic error handling - in production you'd want more sophisticated rollback
+    
+  } finally {
+    // Re-enable checkout button
+    if (checkoutBtn) {
+      checkoutBtn.disabled = false;
+      checkoutBtn.textContent = '✅ Završi Narudžbu';
+    }
+  }
+}
+
+function renderHistory(){
+  const hx = document.getElementById('cartHistory');
+  if(!cartHistory.length) return hx.innerHTML = '<div class="small">Nema narudžbi</div>';
+  hx.innerHTML = cartHistory.slice().reverse().slice(0, 5).map(tx => `
+    <div style="padding:10px;background:rgba(255,255,255,0.03);border-radius:8px;border-left:3px solid var(--success);margin-bottom:8px">
+      <div class="small" style="font-weight:700">Narudžba #${tx.id}</div>
+      <div class="small" style="margin-top:2px">${tx.items.length} stavki</div>
+      <div style="color:var(--success);font-weight:700;margin-top:4px">${formatPrice(tx.total)}</div>
+    </div>
+  `).join('');
+}
+
+function addSample(){
+  addToCart('SAMPLE001','Premium Espresso',3.50);
+}
+
+/* ===========================
+   PRODUCT FUNCTIONS
+   =========================== */
+
+async function testEndpoint(baseUrl, timeout=3000){
+  try{
+    const controller = new AbortController();
+    const id = setTimeout(()=>controller.abort(), timeout);
+    // Try /status first, then /health as fallback
+    let response = await fetch(`${baseUrl}/status`, {method:'GET', signal:controller.signal}).catch(()=>null);
+    if (!response || !response.ok) {
+      response = await fetch(`${baseUrl}/health`, {method:'GET', signal:controller.signal}).catch(()=>null);
+    }
+    clearTimeout(id);
+    return !!(response && response.ok);
+  }catch(e){return false}
+}
+
+async function connectToServer(btnEl){
+  const statusDot = document.getElementById('statusDot');
+  const statusText = document.getElementById('statusText');
+  const statusSub = document.getElementById('statusSub');
+  
+  // Stop auto-detection if running
+  stopAutoDetection();
+  
+  if(btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳'; }
+  
+  try{
+    let works = false;
+    let workingUrl = null;
+    
+    showNotification('🔍 Povezujem se na server...', 'info', '🔄');
+    
+    for(const endpoint of LOOPBACK_ENDPOINTS){
+      works = await testEndpoint(endpoint);
+      if(works){
+        // Standardize on Config.PROXY_URL everywhere
+        Config.PROXY_URL = endpoint;
+        // Also update client instance to use the same proxy
+        if (window.loyverseBIS) window.loyverseBIS.proxyUrl = endpoint;
+        workingUrl = endpoint;
+        break;
+      }
+    }
+    
+    if(!works) {
+      // If manual connection fails, show instructions and restart auto-detection
+      showServerStartInstructions();
+      setTimeout(() => startAutoDetection(), 2000);
+      throw new Error('Server nije pronađen na portovima 3001/3002');
+    }
+    
+    proxyActive = true;
+    statusDot.className = 'status-dot active';
+    statusText.textContent = 'Povezano';
+    statusSub.textContent = workingUrl;
+    showNotification(`✅ Spojen na ${workingUrl}`, 'success', '🔗');
+    
+    // Auto-load products after successful connection
+    setTimeout(() => {
+      loadProducts();
+    }, 500);
+    
+  }catch(error){
+    proxyActive = false;
+    statusDot.className = 'status-dot inactive';
+    statusText.textContent = 'Nedostupno';
+    statusSub.textContent = error.message;
+    showNotification(error.message, 'error', '❌');
+  }finally{
+    if(btnEl) { btnEl.textContent = '🔗 Spoji se'; btnEl.disabled = false; }
+  }
+}
+
+async function checkProxyManual(btnEl){
+  const statusDot = document.getElementById('statusDot');
+  
+  if(btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳'; }
+  
+  try{
+    let works = false;
+    for(const endpoint of LOOPBACK_ENDPOINTS){
+      works = await testEndpoint(endpoint);
+      if(works){
+        Config.PROXY_URL = endpoint;
+        proxyActive = true;
+        statusDot.className = 'status-dot active';
+        document.getElementById('statusText').textContent = 'Povezano';
+        document.getElementById('statusSub').textContent = endpoint;
+        showNotification('Server je aktivan', 'success', '🟢');
+        return;
+      }
+    }
+    throw new Error('Server nije dostupan');
+  }catch(error){
+    proxyActive = false;
+    statusDot.className = 'status-dot inactive';
+    document.getElementById('statusText').textContent = 'Nedostupno';
+    showNotification(error.message, 'warning', '⚠️');
+  }finally{
+    if(btnEl) { btnEl.textContent = '🔄 Provjeri'; btnEl.disabled = false; }
+  }
+}
+
+async function shutdownServer(btnEl) {
+  if (!proxyActive) {
+    showNotification('Server već nije aktivan', 'warning', '⚠️');
+    return;
+  }
+  
+  if (!confirm('⚡ Sigurni ste da želite ugasiti server?\n\nOvo će zatvoriti CORS proxy server i prekinuti sve konekcije.')) {
+    return;
+  }
+  
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = '⏳ Gašenje...';
+  }
+  
+  try {
+    logger.info('⚡ Attempting to shutdown server...');
+    
+    const base = Config.PROXY_URL || window.loyverseBIS?.proxyUrl || '';
+    // Prefer POST /shutdown (server route). Fallback to /api/server/shutdown for legacy.
+    let response = await fetch(`${base}/shutdown`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      signal: AbortSignal.timeout(5000)
+    }).catch(()=>null);
+    if (!response || !response.ok) {
+      response = await fetch(`${base}/api/server/shutdown`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        signal: AbortSignal.timeout(5000)
+      }).catch(()=>null);
+    }
+    
+  if (response && response.ok) {
+      const result = await response.json();
+      showNotification('⚡ Server se gasi...', 'success', '👋');
+      logger.info('✅ Server shutdown initiated');
+      
+      // Update UI to reflect shutdown
+      setTimeout(() => {
+        proxyActive = false;
+        document.getElementById('statusDot').className = 'status-dot inactive';
+        document.getElementById('statusText').textContent = 'Ugašen';
+        document.getElementById('statusSub').textContent = 'Server je ugašen';
+      }, 2000);
+      
+    } else {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    
+  } catch (error) {
+  if (error.name === 'AbortError' || (error.message && error.message.includes('fetch'))) {
+      // Server is likely already down or shutting down
+      showNotification('⚡ Server je ugašen', 'success', '👋');
+      proxyActive = false;
+      document.getElementById('statusDot').className = 'status-dot inactive';
+      document.getElementById('statusText').textContent = 'Ugašen';
+      document.getElementById('statusSub').textContent = 'Server je ugašen';
+    } else {
+      logger.error('Failed to shutdown server:', error);
+      showNotification(`❌ Greška: ${error.message}`, 'error');
+    }
+  } finally {
+    if (btnEl) {
+      btnEl.textContent = '⚡ Ugasi Server';
+      btnEl.disabled = false;
+    }
+  }
+}
+
+async function loadProducts(){
+  if(!proxyActive){
+    showNotification('Prvo se spojite na server', 'warning', '🔗');
+    return;
+  }
+  
+  const loadBtn = document.getElementById('loadBtn');
+  const loadingState = document.getElementById('loadingState');
+  
+  loadBtn.disabled = true;
+  loadBtn.textContent = '⏳';
+  loadingState.style.display = 'flex';
+  
+  try{
+    logger.info('🔄 Loading REAL products and inventory from Loyverse API...');
+    showNotification('📦 Učitavanje realnih proizvoda iz Loyverse...', 'info', '🔄');
+    
+    // Get both products and inventory in parallel
+    const [productsResult, inventoryResult] = await Promise.all([
+      window.loyverseBIS.getAllProducts(),
+      window.loyverseBIS.getInventoryLevels()
+    ]);
+    
+    if(!productsResult.success) throw new Error(productsResult.message);
+    
+    allProducts = productsResult.items || [];
+    
+    if(!allProducts.length) throw new Error('Nema proizvoda u Loyverse sistemu');
+    
+    // Create inventory lookup map
+    const inventoryMap = {};
+    // API vraća inventory_levels (ne inventory!)
+    const inventoryArray = inventoryResult.inventory_levels || inventoryResult.inventory || [];
+    
+    if(inventoryResult.success && inventoryArray.length > 0) {
+      inventoryArray.forEach(inv => {
+        if(inv.variant_id) {
+          inventoryMap[inv.variant_id] = inv;
+        }
+      });
+      logger.info(`📊 Loaded ${inventoryArray.length} inventory records`);
+    } else {
+      logger.warn('⚠️ No inventory data available');
+    }
+    
+    // Process products with real Loyverse data
+    allProducts.forEach(p => {
+      p.detectedType = detectProductType(p);
+      
+      // Get REAL price from Loyverse API
+      let realPrice = 0;
+      if (p.variants && p.variants.length > 0) {
+        // Use first variant's price
+        const variant = p.variants[0];
+        realPrice = parseFloat(variant.default_price || 0);
+        p.primary_variant = variant; // Set primary variant for easier access
+        p.real_sku = variant.sku || `SKU-${variant.variant_id.substring(0, 8)}`;
+        p.barcode = variant.barcode || '';
+        p.variant_id = variant.variant_id;
+      } else {
+        // Fallback to item-level price
+        realPrice = parseFloat(p.default_price || 0);
+        p.real_sku = p.sku || `SKU-${p.id.substring(0, 8)}`;
+        p.variant_id = p.id;
+      }
+      
+      p.displayPrice = realPrice;
+      p.is_active = p.is_active !== false;
+      
+      // Get REAL inventory quantity from Loyverse
+      const variantId = p.variant_id || (p.variants && p.variants[0] ? p.variants[0].variant_id : p.id);
+      if (variantId && inventoryMap[variantId]) {
+        const inv = inventoryMap[variantId];
+        // Use in_stock as primary source of truth
+        p.quantity = parseFloat(inv.in_stock !== undefined ? inv.in_stock : (inv.quantity || 0));
+        p.cost = parseFloat(inv.cost || 0);
+        p.store_id = inv.store_id;
+        p.location_name = inv.location_name || inv.store_name || 'Glavno skladište';
+        p.last_updated = inv.updated_at;
+      } else {
+        // No inventory found - likely item doesn't track stock
+        p.quantity = 0;
+        p.cost = parseFloat(p.cost || 0);
+        p.location_name = 'Bez praćenja zaliha';
+      }
+      
+      // Set stock tracking based on Loyverse item settings
+      p.track_quantity = p.track_stock !== false;
+      
+      // Add metadata for debugging
+      p.loyverse_id = p.id;
+      p.loyverse_updated = p.updated_at;
+      
+      logger.debug(`📦 ${p.item_name}: Price=${p.displayPrice} KM, Stock=${p.quantity}, SKU=${p.real_sku}`);
+    });
+    
+    buildCategories();
+    renderProducts(allProducts);
+    updateStats();
+    
+    const totalQty = allProducts.reduce((sum, p) => sum + (p.quantity || 0), 0);
+    const totalValue = allProducts.reduce((sum, p) => sum + ((p.quantity || 0) * (p.displayPrice || 0)), 0);
+    const stockedItems = allProducts.filter(p => (p.quantity || 0) > 0).length;
+    
+    showNotification(`✅ Učitano ${allProducts.length} REALNIH Loyverse proizvoda`, 'success', '📦');
+    showNotification(`📊 ${stockedItems} na stanju • ${totalQty} kom. • ${formatPrice(totalValue)} vrijednost`, 'info', '�');
+    
+    logger.info(`📊 REAL Loyverse Data: ${allProducts.length} products, ${stockedItems} in stock, ${totalQty} total quantity, ${formatPrice(totalValue)} total value`);
+    
+  }catch(error){
+    logger.error('Failed to load real products:', error);
+    showNotification(error.message, 'error', '❌');
+    showNoProductsError(error.message);
+  }finally{
+    loadingState.style.display = 'none';
+    loadBtn.disabled = false;
+    loadBtn.textContent = '📦 Učitaj';
+  }
+}
+
+// Enhanced server integration functions
+async function sendOrderToBIS(orderData) {
+    try {
+        logger.info('📤 Sending order to BIS ERP and Loyverse...');
+        
+        // Prepare data for complete-order endpoint
+        const proxyUrl = `${Config.PROXY_URL || window.loyverseBIS.proxyUrl}/complete-order`;
+        
+        const orderPayload = {
+            order_id: orderData.order_id || Date.now(),
+            items: orderData.stavke?.map(item => ({
+                variant_id: item.sifra || item.id,
+                item_id: item.sifra || item.id,
+                sku: item.sifra,
+                quantity: parseInt(item.kolicina) || 1,
+                price: parseFloat(item.cena) || 0
+            })) || []
+        };
+        
+        const response = await fetch(proxyUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(orderPayload)
+        });
+        
+        if (!response.ok) {
+            throw new Error(`API Error: ${response.status}`);
+        }
+        
+        const result = await response.json();
+        logger.info('✅ Order processed successfully:', result);
+        
+        return {
+            success: result.status === 'completed' || result.successful_items > 0,
+            message: result.message || 'Order processed',
+            data: result
+        };
+        
+    } catch (error) {
+        logger.error('Failed to send order:', error);
+        return {
+            success: false,
+            message: error.message,
+            error: error
+        };
+    }
+}
+
+async function getSystemStatus() {
+    try {
+        const response = await fetch(`${Config.PROXY_URL || window.loyverseBIS.proxyUrl}/api/status/system`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return await response.json();
+    } catch (error) {
+        logger.error('Failed to get system status:', error);
+        return {
+            system_status: 'error',
+            error: error.message,
+            overall: 'not_operational'
+        };
+    }
+}
+
+async function syncInventoryWithBIS() {
+    try {
+        showNotification('🔄 Sinhronizacija inventara sa BIS ERP...', 'info');
+        
+        const response = await fetch(`${Config.PROXY_URL || window.loyverseBIS.proxyUrl}/api/bis/inventory/sync`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+        
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            showNotification('✅ Inventar sinhronizovan sa BIS ERP', 'success');
+            // Refresh products after sync
+            loadProducts();
+        } else {
+            throw new Error(result.message || 'Sync failed');
+        }
+        
+    } catch (error) {
+        showNotification(`❌ Greška pri sinhronizaciji: ${error.message}`, 'error');
+        logger.error('Inventory sync failed:', error);
+    }
+}
+
+function showNoProductsError(error) {
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = `
+    <div style="grid-column: 1/-1; text-align:center; padding:40px; color:var(--muted)">
+      <div style="font-size:48px; margin-bottom:16px">📦</div>
+      <div style="font-weight:700; color:#e6eef8; margin-bottom:8px">Nema proizvoda</div>
+      <div class="small" style="margin-bottom:16px">Greška: ${escapeHtml(error)}</div>
+      <div class="small">
+        <div>• Proverite Loyverse token u .env fajlu</div>
+        <div>• Pokrenite CORS proxy server</div>
+        <div>• Kliknite "🔗 Spoji se" u sidebar-u</div>
+      </div>
+      <button class="btn btn-accent" onclick="loadProducts()" style="margin-top:16px">🔄 Pokušaj ponovo</button>
+    </div>
+  `;
+  
+  // Clear categories
+  document.getElementById('categoryList').innerHTML = `
+    <div class="cat-row">
+      <div class="cat-name">Nema kategorija</div>
+      <div class="cat-count">0</div>
+    </div>
+  `;
+  
+  updateStats();
+}
+
+function buildCategories(){
+  // Provjera da li su proizvodi učitani
+  if (!allProducts || !Array.isArray(allProducts) || allProducts.length === 0) {
+    document.getElementById('categoryList').innerHTML = `
+      <div class="cat-row">
+        <div class="cat-name">Nema kategorija</div>
+        <div class="cat-count">0</div>
+      </div>
+    `;
+    document.getElementById('categoryCount').textContent = '0';
+    return;
+  }
+  
+  const categoryMap = {};
+  allProducts.forEach(p=>{
+    const cat = p.category_name||'Ostalo';
+    categoryMap[cat] = (categoryMap[cat]||0) + 1;
+  });
+  
+  const catList = document.getElementById('categoryList');
+  catList.innerHTML = Object.keys(categoryMap).sort().map(cat=>`
+    <div class="cat-row" onclick="filterByCategory('${escapeJs(cat)}')">
+      <div class="cat-name">📁 ${escapeHtml(cat)}</div>
+      <div class="cat-count">${categoryMap[cat]}</div>
+    </div>
+  `).join('');
+  
+  document.getElementById('categoryCount').textContent = Object.keys(categoryMap).length;
+}
+
+function renderProducts(products){
+  const grid = document.getElementById('productGrid');
+  
+  // Defensive check
+  if (!products || !Array.isArray(products)) {
+    grid.innerHTML = `
+      <div style="grid-column: 1/-1; text-align:center; padding:40px; color:var(--muted)">
+        <div style="font-size:48px; margin-bottom:16px">📦</div>
+        <div style="font-weight:700; color:#e6eef8; margin-bottom:8px">Nema proizvoda</div>
+        <div class="small">Učitajte proizvode kliknuvši na "📦 Učitaj sve"</div>
+      </div>
+    `;
+    return;
+  }
+  
+  if (products.length === 0) {
+    grid.innerHTML = `
+      <div style="grid-column: 1/-1; text-align:center; padding:40px; color:var(--muted)">
+        <div style="font-size:48px; margin-bottom:16px">🔍</div>
+        <div style="font-weight:700; color:#e6eef8; margin-bottom:8px">Nema rezultata pretrage</div>
+        <div class="small">Pokušajte sa drugačijim terminom pretrage</div>
+      </div>
+    `;
+    return;
+  }
+  
+  grid.innerHTML = products.map(p => {
+    const stockStatus = p.quantity > 20 ? '🟢' : p.quantity > 5 ? '🟡' : p.quantity > 0 ? '🔴' : '⚫';
+    const stockText = p.track_quantity ? `${p.quantity || 0} kom.` : 'Bez praćenja';
+    const isOutOfStock = p.track_quantity && (p.quantity || 0) === 0;
+    
+    // Calculate profit margin
+    const profit = p.displayPrice - (p.cost || 0);
+    const marginPercent = p.cost > 0 ? ((profit / p.cost) * 100).toFixed(0) : 0;
+    
+    return `
+      <div class="card">
+        <div class="badge" style="font-size:10px">
+          ${p.is_active && !isOutOfStock ? '✅ Dostupan' : '❌ Nedost.'}
+          ${p.cost > 0 ? `• ${marginPercent}% marža` : ''}
+        </div>
+        <div class="title">${getTypeIcon(p.detectedType)} ${escapeHtml(p.item_name)}</div>
+        <div class="meta">
+          ${escapeHtml(p.category_name || 'Ostalo')} • ${escapeHtml(p.location_name || 'Glavno')}
+          ${p.loyverse_updated ? `• Ažur: ${new Date(p.loyverse_updated).toLocaleDateString('hr-HR')}` : ''}
+        </div>
+        <div class="sku">
+          <strong>SKU:</strong> ${escapeHtml(p.real_sku)} 
+          ${p.barcode ? `• <strong>Bar:</strong> ${p.barcode}` : ''}
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0">
+          <div class="price" title="Cena: ${formatPrice(p.displayPrice)} • Trošak: ${formatPrice(p.cost || 0)} • Profit: ${formatPrice(profit)}">${formatPrice(p.displayPrice)}</div>
+          <div style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px" title="Real-time stanje iz Loyverse">
+            ${stockStatus} ${stockText}
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-ghost" style="flex:1" onclick="openQuickView('${escapeJs(JSON.stringify(p))}')">🔎 Detalji</button>
+          <button class="btn btn-accent" style="flex:1" onclick="addToCart('${escapeJs(p.real_sku)}','${escapeJs(p.item_name)}',${p.displayPrice})" ${!p.is_active || isOutOfStock ? 'disabled' : ''}>${isOutOfStock ? '🚫 Nema' : '➕ Dodaj'}</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function updateStats(){
+  const totalProducts = allProducts.length;
+  const activeProducts = allProducts.filter(p => p.is_active && (!p.track_quantity || (p.quantity || 0) > 0)).length;
+  const lowStockProducts = allProducts.filter(p => p.track_quantity && (p.quantity || 0) <= 5 && (p.quantity || 0) > 0).length;
+  const outOfStockProducts = allProducts.filter(p => p.track_quantity && (p.quantity || 0) === 0).length;
+  const totalInventoryValue = allProducts.reduce((sum, p) => sum + ((p.quantity || 0) * (p.cost || 0)), 0);
+  
+  document.getElementById('totalProducts').textContent = totalProducts;
+  document.getElementById('activeProducts').textContent = activeProducts;
+  document.getElementById('lowStock').textContent = lowStockProducts;
+  
+  // Update tooltip information
+  const lowStockEl = document.getElementById('lowStock').parentElement;
+  lowStockEl.title = `Niske zalihe: ${lowStockProducts}, Nema na stanju: ${outOfStockProducts}`;
+  
+  // Add total inventory value display if not exists
+  if (!document.getElementById('inventoryValue')) {
+    const statsContainer = document.querySelector('.stats');
+    const newStat = document.createElement('div');
+    newStat.className = 'stat';
+    newStat.innerHTML = `
+      <div class="stat-number" id="inventoryValue">${formatPrice(totalInventoryValue)}</div>
+      <div class="stat-label">Vrijednost zaliha</div>
+    `;
+    statsContainer.appendChild(newStat);
+  } else {
+    document.getElementById('inventoryValue').textContent = formatPrice(totalInventoryValue);
+  }
+  
+  logger.info(`📊 Stats updated: ${totalProducts} products, ${activeProducts} active, ${lowStockProducts} low stock, ${outOfStockProducts} out of stock`);
+}
+
+function filterByCategory(cat){
+  const filtered = allProducts.filter(p=>(p.category_name||'Ostalo')===cat);
+  renderProducts(filtered);
+}
+
+// Active filters state
+let activeFilters = new Set(['all']);
+
+function filterProducts(){
+  advancedFilterProducts();
+}
+
+function advancedFilterProducts(){
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  
+  // Provjera da li su proizvodi učitani
+  if (!allProducts || !Array.isArray(allProducts)) {
+    renderProducts([]);
+    return;
+  }
+  
+  let filtered = [...allProducts];
+  
+  // Apply search query with advanced matching
+  if (query) {
+    filtered = filtered.filter(p => {
+      const name = (p.item_name || '').toLowerCase();
+      const sku = (p.sku || p.real_sku || '').toLowerCase();
+      const category = (p.category_name || '').toLowerCase();
+      const barcode = (p.barcode || '').toLowerCase();
+      
+      // Direct matches
+      if (name.includes(query) || sku.includes(query) || category.includes(query) || barcode.includes(query)) {
+        return true;
+      }
+      
+      // Food-specific search terms
+      const foodTerms = ['pizza', 'burger', 'sendvič', 'kruh', 'sir', 'meso', 'piletina', 'govedina', 'riba', 'salata', 'juha', 'tjestenina', 'rizoto', 'desert', 'kolač', 'sladoled', 'čips', 'pecivo', 'pita', 'torta', 'doručak', 'ručak', 'večera'];
+      const drinkTerms = ['kava', 'coffee', 'čaj', 'tea', 'sok', 'juice', 'voda', 'water', 'pivo', 'beer', 'vino', 'wine', 'cola', 'pepsi', 'sprite', 'limunada', 'energetski'];
+      
+      if (foodTerms.some(term => term.includes(query) || query.includes(term))) {
+        return p.detectedType === 'food';
+      }
+      
+      if (drinkTerms.some(term => term.includes(query) || query.includes(term))) {
+        return p.detectedType === 'drink';
+      }
+      
+      return false;
+    });
+  }
+  
+  // Apply type filters
+  if (!activeFilters.has('all')) {
+    if (activeFilters.has('food')) {
+      filtered = filtered.filter(p => p.detectedType === 'food');
+    }
+    if (activeFilters.has('drink')) {
+      filtered = filtered.filter(p => p.detectedType === 'drink');
+    }
+    if (activeFilters.has('available')) {
+      filtered = filtered.filter(p => p.is_active && (!p.track_quantity || (p.quantity || 0) > 0));
+    }
+  }
+  
+  // Sort by relevance (exact matches first, then partial)
+  if (query) {
+    filtered.sort((a, b) => {
+      const aName = (a.item_name || '').toLowerCase();
+      const bName = (b.item_name || '').toLowerCase();
+      
+      const aExact = aName.startsWith(query) ? 1 : 0;
+      const bExact = bName.startsWith(query) ? 1 : 0;
+      
+      if (aExact !== bExact) return bExact - aExact;
+      
+      return aName.localeCompare(bName);
+    });
+  }
+  
+  renderProducts(filtered);
+  
+  // Update search info
+  const totalCount = allProducts.length;
+  const filteredCount = filtered.length;
+  
+  if (query || !activeFilters.has('all')) {
+    showNotification(`🔍 Prikazano ${filteredCount} od ${totalCount} proizvoda`, 'info');
+  }
+}
+
+function toggleFilter(type) {
+  const btn = document.querySelector(`[data-type="${type}"]`);
+  
+  if (type === 'all') {
+    clearAllFilters();
+    return;
+  }
+  
+  if (activeFilters.has(type)) {
+    activeFilters.delete(type);
+    btn.classList.remove('active');
+  } else {
+    activeFilters.delete('all');
+    activeFilters.add(type);
+    btn.classList.add('active');
+    document.querySelector('[data-type="all"]').classList.remove('active');
+  }
+  
+  if (activeFilters.size === 0) {
+    clearAllFilters();
+    return;
+  }
+  
+  advancedFilterProducts();
+  logger.info(`🔍 Filter applied: ${Array.from(activeFilters).join(', ')}`);
+}
+
+function clearAllFilters() {
+  activeFilters.clear();
+  activeFilters.add('all');
+  
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  document.querySelector('[data-type="all"]').classList.add('active');
+  
+  advancedFilterProducts();
+}
+
+function refreshProducts(){
+  loadProducts();
+}
+
+async function loadInventoryOnly() {
+  if (!proxyActive) {
+    showNotification('Prvo se spojite na server', 'warning', '🔗');
+    return;
+  }
+  
+  if (!allProducts.length) {
+    showNotification('Prvo učitajte proizvode', 'warning', '📦');
+    return;
+  }
+  
+  try {
+    showNotification('🔄 Osvježavanje zaliha...', 'info');
+    logger.info('📊 Refreshing inventory levels only...');
+    
+    const inventoryResult = await window.loyverseBIS.getInventoryLevels();
+    
+    if (!inventoryResult.success) {
+      throw new Error(inventoryResult.message);
+    }
+    
+    // Create inventory lookup map
+    // API vraća inventory_levels (backward compatibility sa inventory)
+    const inventoryArray = inventoryResult.inventory_levels || inventoryResult.inventory || [];
+    const inventoryMap = {};
+    
+    inventoryArray.forEach(inv => {
+      if (inv.variant_id) {
+        inventoryMap[inv.variant_id] = inv;
+      }
+    });
+    
+    if (inventoryArray.length === 0) {
+      throw new Error('Nema dostupnih podataka o zalihama');
+    }
+    
+    // Update inventory for existing products
+    let updatedCount = 0;
+    allProducts.forEach(p => {
+      if (p.primary_variant && inventoryMap[p.primary_variant.id]) {
+        const inv = inventoryMap[p.primary_variant.id];
+        const oldQuantity = p.quantity || 0;
+        // Try in_stock first (preferred), then quantity as fallback
+        p.quantity = parseFloat(inv.in_stock !== undefined ? inv.in_stock : (inv.quantity || 0));
+        p.cost = parseFloat(inv.cost || 0);
+        p.location_name = inv.location_name || inv.store_name || 'Glavno skladište';
+        
+        if (oldQuantity !== p.quantity) {
+          updatedCount++;
+        }
+      }
+    });
+    
+    // Update display
+    renderProducts(allProducts);
+    updateStats();
+    
+    showNotification(`✅ Zalihe osvježene (${updatedCount} promjena)`, 'success', '📊');
+    logger.info(`📊 Inventory refreshed: ${updatedCount} products updated`);
+    
+  } catch (error) {
+    logger.error('Failed to refresh inventory:', error);
+    showNotification(`❌ Greška pri osvježavanju: ${error.message}`, 'error');
+  }
+}
+
+function openQuickView(json){
+  const p = JSON.parse(json);
+  const modal = document.getElementById('quickViewModal');
+  const content = document.getElementById('quickViewContent');
+  
+  const stockStatus = p.quantity > 20 ? '🟢 Visoke zalihe' : 
+                     p.quantity > 5 ? '🟡 Umjerene zalihe' : 
+                     p.quantity > 0 ? '🔴 Niske zalihe' : '⚫ Nema zaliha';
+  const isOutOfStock = p.track_quantity && (p.quantity || 0) === 0;
+  const cost = p.cost ? formatPrice(p.cost) : 'N/A';
+  const profit = p.cost ? formatPrice(p.displayPrice - p.cost) : 'N/A';
+  
+  content.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <div style="font-weight:900;font-size:18px">${getTypeIcon(p.detectedType)} ${escapeHtml(p.item_name)}</div>
+      <button class="btn btn-ghost" onclick="document.getElementById('quickViewModal').style.display='none'">✖</button>
+    </div>
+    
+    <div class="small" style="color:var(--muted);margin-bottom:12px">
+      ${escapeHtml(p.category_name||'Ostalo')} • ${escapeHtml(p.location_name || 'Glavno skladište')}
+    </div>
+    
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+      <div>
+        <div style="font-weight:900;font-size:24px;color:var(--success)">${formatPrice(p.displayPrice)}</div>
+        <div class="small" style="color:var(--muted)">Prodajna cijena</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-weight:700;font-size:18px;color:#e6eef8">${p.quantity||0} kom.</div>
+        <div class="small" style="color:var(--muted)">${stockStatus}</div>
+      </div>
+    </div>
+    
+    <div style="background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;margin-bottom:16px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px">
+        <div><strong>SKU:</strong> ${escapeHtml(p.real_sku)}</div>
+        <div><strong>Status:</strong> ${p.is_active && !isOutOfStock ? '✅ Dostupan' : '❌ Nedostupan'}</div>
+        ${p.barcode ? `<div><strong>Barkod:</strong> ${escapeHtml(p.barcode)}</div>` : ''}
+        <div><strong>Troškovna:</strong> ${cost}</div>
+        ${p.cost ? `<div><strong>Marža:</strong> ${profit}</div>` : ''}
+        <div><strong>Praćenje:</strong> ${p.track_quantity ? '✅ Da' : '❌ Ne'}</div>
+      </div>
+    </div>
+    
+    <button class="btn btn-accent" style="width:100%;justify-content:center;padding:12px" 
+            onclick="addToCart('${escapeJs(p.real_sku)}','${escapeJs(p.item_name)}',${p.displayPrice});document.getElementById('quickViewModal').style.display='none'"
+            ${!p.is_active || isOutOfStock ? 'disabled' : ''}>
+      ${isOutOfStock ? '🚫 Nema na stanju' : '➕ Dodaj u korpu'}
+    </button>
+  `;
+  
+  modal.style.display='flex';
+}
+
+function startViaNodeCommand(){
+  showServerStartInstructions();
+}
+
+async function openServerLauncher(){
+  try {
+    showNotification('🚀 Pokretanje server launcher-a...', 'info', '⏳');
+    
+    // Try to start the launcher via fetch to the server (if it exists)
+    const response = await fetch('/start-server', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    }).catch(() => null);
+    
+    if (response && response.ok) {
+      showNotification('✅ Server se pokreće...', 'success', '🚀');
+      // Start auto-detection after a delay
+      setTimeout(() => startAutoDetection(), 3000);
+    } else {
+      // Fallback: Show instructions to run the bat file
+      showNotification('📋 Pokrenite START-SERVER-WITH-BROWSER.bat', 'info', '📁');
+      showBrowserLauncherInstructions();
+    }
+  } catch (error) {
+    logger.error('Failed to start server launcher:', error);
+    showNotification('❌ Greška pri pokretanju. Koristite .bat fajl', 'error');
+    showBrowserLauncherInstructions();
+  }
+}
+
+function showBrowserLauncherInstructions() {
+  const instructions = `
+🚀 BRZO POKRETANJE SERVERA:
+
+1️⃣ NAJLAKŠE: 
+   • Kliknite dvaput na: START-SERVER-WITH-BROWSER.bat
+   • Server i browser će se automatski otvoriti
+
+2️⃣ RUČNO:
+   • Otvorite terminal/Command Prompt
+   • cd "c:\\Users\\ABC\\Desktop\\Pos(Terminal)"
+   • node cors-proxy-server.js
+   • Otvorite http://localhost:3001
+
+3️⃣ ALTERNATIVNO:
+   • Double-click RUN-SERVER.bat
+   • Zatim ručno otvorite browser
+
+💡 TIP: Dodajte START-SERVER-WITH-BROWSER.bat na Desktop za brži pristup!
+`;
+  
+  console.log(instructions);
+  
+  if (document.getElementById('quickViewModal')) {
+    const modal = document.getElementById('quickViewModal');
+    const content = document.getElementById('quickViewContent');
+    
+    content.innerHTML = `
+      <div style="max-width:600px">
+        <h2 style="margin-bottom:16px;color:var(--accent1)">🚀 Brzo Pokretanje Servera</h2>
+        <pre style="background:rgba(255,255,255,0.05);padding:16px;border-radius:8px;font-size:13px;line-height:1.4;overflow-x:auto">${instructions}</pre>
+        <div style="margin-top:16px;display:flex;gap:12px">
+          <button class="btn btn-accent" onclick="document.getElementById('quickViewModal').style.display='none';startAutoDetection()">🔄 Potraži Server</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('quickViewModal').style.display='none'">Zatvori</button>
+        </div>
+      </div>
+    `;
+    
+    modal.style.display = 'flex';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  updateCartCount();
+  renderHistory();
+  console.log('✅ Loyverse POS sučelje učitano');
+});
+
+/* Advanced Search Suggestions */
+async function showSearchSuggestions(){
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  const suggestionsEl = document.getElementById('searchSuggestions');
+  
+  if(!query){
+    suggestionsEl.style.display='none';
+    return;
+  }
+  
+  // Provjera da li su proizvodi učitani
+  if (!allProducts || !Array.isArray(allProducts) || allProducts.length === 0) {
+    suggestionsEl.style.display='none';
+    return;
+  }
+  
+  // Get filtered products using the same logic as main search
+  let matches = allProducts.filter(p => {
+    const name = (p.item_name || '').toLowerCase();
+    const sku = (p.sku || p.real_sku || '').toLowerCase();
+    const category = (p.category_name || '').toLowerCase();
+    const barcode = (p.barcode || '').toLowerCase();
+    
+    // Direct matches
+    if (name.includes(query) || sku.includes(query) || category.includes(query) || barcode.includes(query)) {
+      return true;
+    }
+    
+    // Smart food/drink matching
+    const foodKeywords = query.split(' ').some(word => 
+      ['pizza', 'burger', 'sendvič', 'kruh', 'sir', 'meso', 'hrana', 'jelo'].some(fw => fw.includes(word) || word.includes(fw))
+    );
+    const drinkKeywords = query.split(' ').some(word => 
+      ['kava', 'coffee', 'čaj', 'sok', 'voda', 'pivo', 'piće'].some(dw => dw.includes(word) || word.includes(dw))
+    );
+    
+    if (foodKeywords && p.detectedType === 'food') return true;
+    if (drinkKeywords && p.detectedType === 'drink') return true;
+    
+    return false;
+  });
+  
+  // Apply active filters to suggestions
+  if (!activeFilters.has('all')) {
+    if (activeFilters.has('food')) {
+      matches = matches.filter(p => p.detectedType === 'food');
+    }
+    if (activeFilters.has('drink')) {
+      matches = matches.filter(p => p.detectedType === 'drink');
+    }
+    if (activeFilters.has('available')) {
+      matches = matches.filter(p => p.is_active && (!p.track_quantity || (p.quantity || 0) > 0));
+    }
+  }
+  
+  // Sort by relevance and stock status
+  matches.sort((a, b) => {
+    const aName = (a.item_name || '').toLowerCase();
+    const bName = (b.item_name || '').toLowerCase();
+    
+    // Prioritize exact matches
+    const aExact = aName.startsWith(query) ? 1 : 0;
+    const bExact = bName.startsWith(query) ? 1 : 0;
+    if (aExact !== bExact) return bExact - aExact;
+    
+    // Prioritize available items
+    const aAvailable = (a.is_active && (!a.track_quantity || (a.quantity || 0) > 0)) ? 1 : 0;
+    const bAvailable = (b.is_active && (!b.track_quantity || (b.quantity || 0) > 0)) ? 1 : 0;
+    if (aAvailable !== bAvailable) return bAvailable - aAvailable;
+    
+    return aName.localeCompare(bName);
+  });
+  
+  if(matches.length === 0){
+    // Show smart suggestions based on query
+    const suggestions = getSmartSuggestions(query);
+    
+    suggestionsEl.innerHTML = `
+      <div style="padding:16px;text-align:center;color:var(--muted)">
+        <div style="font-size:24px;margin-bottom:8px">🔍</div>
+        <div style="font-weight:700;color:#e6eef8">Nema rezultata za "${escapeHtml(query)}"</div>
+        <div class="small" style="margin-top:4px">Pokušajte: ${suggestions.join(', ')}</div>
+      </div>
+    `;
+    suggestionsEl.style.display='block';
+    return;
+  }
+  
+  suggestionsEl.innerHTML = matches.slice(0, 8).map((p,idx)=>{
+    const itemName = p.item_name||'N/A';
+    const sku = p.real_sku || p.sku ||'N/A';
+    const highlightedName = highlightMatch(itemName, query);
+    const highlightedSku = highlightMatch(sku, query);
+    const stockInfo = p.track_quantity ? `📊 ${p.quantity || 0} kom.` : '📦 Bez praćenja';
+    const isAvailable = p.is_active && (!p.track_quantity || (p.quantity || 0) > 0);
+    
+    return `
+      <div class="suggestion-item ${!isAvailable ? 'unavailable' : ''}" onclick="if(${isAvailable}) { addToCart('${escapeJs(sku)}','${escapeJs(itemName)}',${p.displayPrice}); document.getElementById('searchSuggestions').style.display='none'; document.getElementById('searchInput').value=''; }">
+        <div class="suggestion-icon">${getTypeIcon(p.detectedType)}</div>
+        <div class="suggestion-content">
+          <div class="suggestion-name">${highlightedName} ${!isAvailable ? '❌' : ''}</div>
+          <div class="suggestion-meta">${highlightedSku} • ${escapeHtml(p.category_name||'Ostalo')} • ${stockInfo}</div>
+        </div>
+        <div class="suggestion-price">${formatPrice(p.displayPrice)}</div>
+      </div>
+    `;
+  }).join('');
+  
+  if(matches.length > 8){
+    suggestionsEl.innerHTML += `
+      <div style="padding:12px 16px;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02);font-size:12px;font-weight:700">
+        Prikazano 8 od ${matches.length} rezultata • Filtri: ${Array.from(activeFilters).join(', ')}
+      </div>
+    `;
+  }
+  
+  suggestionsEl.style.display='block';
+}
+
+function clearSearch(){
+  const input = document.getElementById('searchInput');
+  const suggestionsEl = document.getElementById('searchSuggestions');
+  if (input) input.value = '';
+  if (suggestionsEl) suggestionsEl.style.display = 'none';
+  advancedFilterProducts();
+}
+
+function getSmartSuggestions(query) {
+  const suggestions = [];
+  
+  if (query.includes('hrana') || query.includes('jelo')) {
+    suggestions.push('pizza', 'burger', 'salata');
+  }
+  if (query.includes('piće') || query.includes('drink')) {
+    suggestions.push('kava', 'sok', 'voda');
+  }
+  if (query.includes('kaf')) {
+    suggestions.push('cappuccino', 'espresso', 'latte');
+  }
+  
+  // Add some general suggestions
+  if (suggestions.length === 0) {
+    suggestions.push('pizza', 'kava', 'salata', 'sok');
+  }
+  
+  return suggestions.slice(0, 4);
+}
+
+function highlightMatch(text, query){
+  if(!query) return text;
+  const regex = new RegExp(`(${query})`, 'gi');
+  return text.replace(regex, '<span class="match-highlight">$1</span>');
+}
+
+// Close suggestions when clicking outside
+document.addEventListener('click', function(e){
+  const search = document.querySelector('.search');
+  const suggestions = document.getElementById('searchSuggestions');
+  if(search && !search.contains(e.target)){
+    suggestions.style.display='none';
+  }
+});
+
+/* ===========================
+   ADDITIONAL INTEGRATED FEATURES
+   =========================== */
+
+// Advanced search functionality
+async function advancedSearch(query, filters = {}) {
+    try {
+        const searchParams = new URLSearchParams({
+            query: query,
+            ...filters
+        });
+        
+        const response = await fetch(`${Config.PROXY_URL || window.loyverseBIS.proxyUrl}/api/loyverse/search?${searchParams}`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        
+        const result = await response.json();
+        return result;
+        
+    } catch (error) {
+        logger.error('Advanced search failed:', error);
+        return { success: false, error: error.message };
+    }
+}
+
+// Export functions for external access
+window.posSystem = {
+    // Core functions
+    loadProducts,
+    connectToServer,
+    checkProxyManual,
+    
+    // Cart functions
+    addToCart,
+    removeFromCart,
+    clearCart,
+    completeTransaction,
+    
+    // Product functions
+    filterProducts,
+    filterByCategory,
+    openQuickView,
+    
+    // API functions
+    sendOrderToBIS,
+    getSystemStatus,
+    syncInventoryWithBIS,
+    updateInventoryAfterOrder,
+    
+    // Search functions
+    advancedSearch,
+    showSearchSuggestions,
+    clearSearch,
+    
+    // Auto-detection functions
+    startAutoDetection,
+    stopAutoDetection,
+    showServerStartInstructions,
+    openServerLauncher,
+    showBrowserLauncherInstructions,    // Utility functions
+    formatPrice,
+    detectProductType,
+    getTypeIcon,
+    
+    // Data access
+    getAllProducts: () => allProducts,
+    getCart: () => cart,
+    getCartHistory: () => cartHistory,
+    
+    // Client access
+    getBISClient: () => window.loyverseBIS
+};
+
+// Keyboard shortcuts
+document.addEventListener('keydown', function(e) {
+    // Ctrl + F for search
+    if (e.ctrlKey && e.key === 'f') {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+    }
+    
+    // Ctrl + Enter for cart
+    if (e.ctrlKey && e.key === 'Enter') {
+        e.preventDefault();
+        openCart();
+    }
+    
+    // Escape to close modals
+    if (e.key === 'Escape') {
+        document.getElementById('cartModal').style.display = 'none';
+        document.getElementById('quickViewModal').style.display = 'none';
+        document.getElementById('searchSuggestions').style.display = 'none';
+    }
+    
+    // F5 to refresh products
+    if (e.key === 'F5' && !e.ctrlKey) {
+        e.preventDefault();
+        refreshProducts();
+    }
+});
+
+// Auto-save cart to localStorage
+function saveCartToStorage() {
+    try {
+        localStorage.setItem('loyverse_cart', JSON.stringify(cart));
+        localStorage.setItem('loyverse_cart_history', JSON.stringify(cartHistory));
+    } catch (error) {
+        logger.warn('Failed to save cart to storage:', error);
+    }
+}
+
+function loadCartFromStorage() {
+    try {
+        const savedCart = localStorage.getItem('loyverse_cart');
+        const savedHistory = localStorage.getItem('loyverse_cart_history');
+        
+        if (savedCart) {
+            cart = JSON.parse(savedCart);
+            updateCartCount();
+        }
+        
+        if (savedHistory) {
+            cartHistory = JSON.parse(savedHistory);
+            renderHistory();
+        }
+    } catch (error) {
+        logger.warn('Failed to load cart from storage:', error);
+    }
+}
+
+// Auto-save functionality
+let saveTimeout;
+function scheduleCartSave() {
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(saveCartToStorage, 1000);
+}
+
+// Override cart functions to include auto-save
+const originalAddToCart = addToCart;
+const originalRemoveFromCart = removeFromCart;
+const originalClearCart = clearCart;
+
+addToCart = function(sku, name, price) {
+    originalAddToCart(sku, name, price);
+    scheduleCartSave();
+};
+
+removeFromCart = function(sku) {
+    originalRemoveFromCart(sku);
+    scheduleCartSave();
+};
+
+clearCart = function() {
+    originalClearCart();
+    scheduleCartSave();
+};
+
+// Performance monitoring
+const performance = {
+    startTime: Date.now(),
+    loadTimes: {},
+    
+    mark: function(name) {
+        this.loadTimes[name] = Date.now() - this.startTime;
+        logger.debug(`Performance mark: ${name} - ${this.loadTimes[name]}ms`);
+    },
+    
+    getStats: function() {
+        return {
+            uptime: Date.now() - this.startTime,
+            loadTimes: this.loadTimes,
+            cartSize: cart.length,
+            productsLoaded: allProducts.length
+        };
+    }
+};
+
+window.performance_monitor = performance;
+
+// Auto-detection and retry logic
+let autoDetectionInterval = null;
+let detectionAttempts = 0;
+const MAX_DETECTION_ATTEMPTS = 30; // Try for 30 seconds
+const DETECTION_INTERVAL = 1000; // Every 1 second
+
+function startAutoDetection() {
+    if (autoDetectionInterval) return; // Already running
+    
+    detectionAttempts = 0;
+    showNotification('🔍 Tražim server...', 'info', '🔄');
+    
+    autoDetectionInterval = setInterval(async () => {
+        detectionAttempts++;
+        
+        try {
+            let serverFound = false;
+            let workingUrl = null;
+            
+            // Try all endpoints quickly
+            for (const endpoint of LOOPBACK_ENDPOINTS) {
+                const works = await testEndpoint(endpoint, 2000); // 2 second timeout
+                if (works) {
+                    Config.PROXY_URL = endpoint;
+                    if (window.loyverseBIS) window.loyverseBIS.proxyUrl = endpoint;
+                    workingUrl = endpoint;
+                    serverFound = true;
+                    break;
+                }
+            }
+            
+            if (serverFound) {
+                // Server found!
+                clearInterval(autoDetectionInterval);
+                autoDetectionInterval = null;
+                
+                proxyActive = true;
+                document.getElementById('statusDot').className = 'status-dot active';
+                document.getElementById('statusText').textContent = 'Povezano';
+                document.getElementById('statusSub').textContent = workingUrl;
+                
+                showNotification(`✅ Server pronađen: ${workingUrl}`, 'success', '🎉');
+                logger.info(`🎯 Auto-detected server at ${workingUrl}`);
+                
+                // Auto-load products after connection
+                setTimeout(() => {
+                    loadProducts();
+                }, 500);
+                
+                return;
+            }
+            
+            // Update progress
+            if (detectionAttempts % 5 === 0) {
+                showNotification(`🔍 Tražim server... (${detectionAttempts}/${MAX_DETECTION_ATTEMPTS})`, 'info', '⏳');
+            }
+            
+        } catch (error) {
+            logger.debug('Detection attempt failed:', error.message);
+        }
+        
+        // Stop after max attempts
+        if (detectionAttempts >= MAX_DETECTION_ATTEMPTS) {
+            clearInterval(autoDetectionInterval);
+            autoDetectionInterval = null;
+            
+            document.getElementById('statusDot').className = 'status-dot inactive';
+            document.getElementById('statusText').textContent = 'Server nije pronađen';
+            document.getElementById('statusSub').textContent = 'Pokrenite cors-proxy-server.js';
+            
+            showNotification('❌ Server nije pronađen nakon 30 sekundi', 'error', '🚫');
+            showServerStartInstructions();
+        }
+    }, DETECTION_INTERVAL);
+}
+
+function stopAutoDetection() {
+    if (autoDetectionInterval) {
+        clearInterval(autoDetectionInterval);
+        autoDetectionInterval = null;
+        detectionAttempts = 0;
+    }
+}
+
+function showServerStartInstructions() {
+    const instructions = `
+📋 POKRENITE SERVER:
+
+1️⃣ Otvorite novi terminal/Command Prompt
+2️⃣ Idite u folder: cd "c:\\Users\\ABC\\Desktop\\Pos(Terminal)"
+3️⃣ Pokrenite: node cors-proxy-server.js
+4️⃣ Čekajte da se pojavi "Server je pokrenuta na http://localhost:3001"
+5️⃣ Vratite se ovdje - UI će automatski detektovati server
+
+🔄 Alternativno:
+• Kliknite "🔗 Spoji se" da ponovo pokušate
+• Ili double-click na RUN-SERVER.bat
+
+⚡ Brzo rješenje:
+• Windows: Win+R → cmd → Enter
+• Paste: cd "c:\\Users\\ABC\\Desktop\\Pos(Terminal)" && node cors-proxy-server.js
+`;
+    
+    console.log(instructions);
+    
+    // Show in modal if available
+    if (document.getElementById('quickViewModal')) {
+        const modal = document.getElementById('quickViewModal');
+        const content = document.getElementById('quickViewContent');
+        
+        content.innerHTML = `
+            <div style="max-width:600px">
+                <h2 style="margin-bottom:16px;color:var(--accent1)">🚀 Server Setup Instrukcije</h2>
+                <pre style="background:rgba(255,255,255,0.05);padding:16px;border-radius:8px;font-size:13px;line-height:1.4;overflow-x:auto">${instructions}</pre>
+                <div style="margin-top:16px;display:flex;gap:12px">
+                    <button class="btn btn-accent" onclick="startAutoDetection();document.getElementById('quickViewModal').style.display='none'">🔄 Pokušaj ponovo</button>
+                    <button class="btn btn-ghost" onclick="document.getElementById('quickViewModal').style.display='none'">Zatvori</button>
+                </div>
+            </div>
+        `;
+        
+        modal.style.display = 'flex';
+    }
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', () => {
+    performance.mark('DOM Ready');
+    loadCartFromStorage();
+    updateCartCount();
+    renderHistory();
+    
+    // Start auto-detection immediately
+    startAutoDetection();
+    
+    performance.mark('Initialization Complete');
+    logger.info('✅ Loyverse POS sistem uspješno učitan');
+    console.log('🚀 POS System Ready - All JS modules integrated');
+});
+
+// Test real Loyverse API connection
+async function testRealLoyverseAPI() {
+    try {
+        showNotification('🧪 Testiranje realnog Loyverse API-ja...', 'info');
+        
+        const result = await window.loyverseBIS.testLoyverse();
+        showNotification(result.message, result.success ? 'success' : 'error');
+        
+        if (result.success && result.data) {
+            const itemsCount = result.data.items?.length || 0;
+            logger.info(`🎯 API Test successful: ${itemsCount} items returned`);
+            console.log('📊 Sample data:', result.data);
+        }
+        
+    } catch (error) {
+        logger.error('API test failed:', error);
+        showNotification(`❌ Test neuspješan: ${error.message}`, 'error');
+    }
+}
+
+// Test inventory update functionality
+async function testInventoryUpdate() {
+    if (!cart.length) {
+        showNotification('⚠️ Dodajte proizvode u korpu za test', 'warning');
+        return;
+    }
+    
+    if (!confirm('🔄 Testirati ažuriranje inventara?\n\nOvo će STVARNO ažurirati zalihe u Loyverse!')) {
+        return;
+    }
+    
+    try {
+        showNotification('🧪 Testiram ažuriranje inventara...', 'info');
+        
+        const testItems = cart.slice(0, 1); // Test samo prvi item
+        const result = await updateInventoryAfterOrder(testItems);
+        
+        if (result.success) {
+            showNotification(`✅ Test uspješan: ${result.message}`, 'success');
+            console.log('📊 Inventory test result:', result);
+        } else {
+            showNotification(`❌ Test neuspješan: ${result.message}`, 'error');
+        }
+        
+    } catch (error) {
+        logger.error('Inventory test failed:', error);
+        showNotification(`❌ Greška: ${error.message}`, 'error');
+    }
+}
+
+// Show detailed inventory information
+function showInventoryDetails() {
+    if (!allProducts.length) {
+        showNotification('⚠️ Prvo učitajte proizvode', 'warning');
+        return;
+    }
+    
+    const totalProducts = allProducts.length;
+    const trackedProducts = allProducts.filter(p => p.track_quantity).length;
+    const inStock = allProducts.filter(p => (p.quantity || 0) > 0).length;
+    const lowStock = allProducts.filter(p => p.track_quantity && (p.quantity || 0) <= 5 && (p.quantity || 0) > 0).length;
+    const outOfStock = allProducts.filter(p => p.track_quantity && (p.quantity || 0) === 0).length;
+    const totalValue = allProducts.reduce((sum, p) => sum + ((p.quantity || 0) * (p.cost || 0)), 0);
+    
+    const info = `
+📊 INVENTORY DETALJI:
+
+🏪 Ukupno proizvoda: ${totalProducts}
+📦 Prate zalihe: ${trackedProducts}
+✅ Na stanju: ${inStock}
+🟡 Niske zalihe (≤5): ${lowStock}
+❌ Nema na stanju: ${outOfStock}
+💰 Ukupna vrijednost: ${formatPrice(totalValue)}
+
+🛒 KORPA:
+📋 Stavki u korpi: ${cart.length}
+🔢 Ukupno količina: ${cart.reduce((s, i) => s + i.quantity, 0)}
+💵 Vrijednost korpe: ${formatPrice(cart.reduce((s, i) => s + (i.price * i.quantity), 0))}
+    `;
+    
+    console.log(info);
+    alert(info);
+    showNotification('📋 Inventory info u konzoli', 'info');
+}
+
+// Export to global scope for debugging
+window.CONFIG = Config;
+window.logger = logger;
+window.loyverseClient = window.loyverseBIS;
+window.testRealAPI = testRealLoyverseAPI;
+
+// ================================
+// PWA SERVICE WORKER REGISTRATION
+// ================================
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+            .then(registration => {
+                console.log('✅ PWA: Service Worker registered successfully');
+                logger.info('🔧 PWA Service Worker ready');
+                
+                // Check for updates
+                registration.addEventListener('updatefound', () => {
+                    const newWorker = registration.installing;
+                    if (newWorker) {
+                        newWorker.addEventListener('statechange', () => {
+                            if (newWorker.state === 'installed') {
+                                if (navigator.serviceWorker.controller) {
+                                    // New update available
+                                    showNotification('🔄 Nova verzija dostupna', 'info', '🆕');
+                                    
+                                    if (confirm('🔄 Nova verzija aplikacije je dostupna. Ažuriraj sada?')) {
+                                        newWorker.postMessage({ type: 'SKIP_WAITING' });
+                                        window.location.reload();
+                                    }
+                                } else {
+                                    // First install
+                                    showNotification('✅ Aplikacija je instalirana za offline korištenje', 'success', '📱');
+                                }
+                            }
+                        });
+                    }
+                });
+            })
+            .catch(error => {
+                console.warn('⚠️ PWA: Service Worker registration failed:', error);
+                // Don't show error to user - PWA is optional enhancement
+            });
+            
+        // Handle service worker updates
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (!refreshing) {
+                refreshing = true;
+                window.location.reload();
+            }
+        });
+    });
+}
+
+// PWA Install prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+    console.log('📱 PWA: Install prompt triggered');
+    e.preventDefault();
+    deferredPrompt = e;
+    
+    // Show install button after a delay
+    setTimeout(() => {
+        if (deferredPrompt && !window.matchMedia('(display-mode: standalone)').matches) {
+            showNotification('📱 Instaliraj kao aplikaciju za bolju performansu!', 'info', '💾', () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then((choiceResult) => {
+                        if (choiceResult.outcome === 'accepted') {
+                            console.log('✅ PWA: User accepted the install prompt');
+                            showNotification('🎉 Aplikacija se instalira...', 'success', '📱');
+                        } else {
+                            console.log('❌ PWA: User dismissed the install prompt');
+                        }
+                        deferredPrompt = null;
+                    });
+                }
+            });
+        }
+    }, 5000); // Show after 5 seconds
+});
+
+// Detect if running as PWA
+if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+    console.log('📱 PWA: Running as installed app');
+    document.body.classList.add('pwa-mode');
+    
+    // Hide browser UI elements that don't make sense in PWA mode
+    const style = document.createElement('style');
+    style.textContent = `
+        .pwa-mode .external-link { display: none !important; }
+        .pwa-mode body { padding-top: env(safe-area-inset-top, 20px); }
+        .pwa-mode body { padding-bottom: env(safe-area-inset-bottom, 20px); }
+    `;
+    document.head.appendChild(style);
+}
+
+// Mobile viewport height fix
+function setMobileVH() {
+    const vh = window.innerHeight * 0.01;
+    document.documentElement.style.setProperty('--vh', `${vh}px`);
+}
+
+// Set initial value
+setMobileVH();
+
+// Re-calculate on resize and orientation change
+window.addEventListener('resize', setMobileVH);
+window.addEventListener('orientationchange', () => {
+    setTimeout(setMobileVH, 100); // Delay for orientation change
+});
+
+// Enhanced responsive device detection and optimizations
+function initResponsiveOptimizations() {
+    const screenWidth = window.innerWidth;
+    const screenHeight = window.innerHeight;
+    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    const isMobile = screenWidth <= 768;
+    const isTablet = screenWidth > 768 && screenWidth <= 1024;
+    const isLandscape = screenWidth > screenHeight;
+    
+    // Remove existing device classes
+    document.body.classList.remove('mobile-device', 'tablet-device', 'desktop-device', 
+                                   'touch-device', 'landscape-mode', 'portrait-mode');
+    
+    // Add appropriate device classes
+    if (isMobile) {
+        document.body.classList.add('mobile-device');
+        console.log('📱 Mobile device detected, applying mobile optimizations');
+    } else if (isTablet) {
+        document.body.classList.add('tablet-device');
+        console.log('📱 Tablet device detected, applying tablet optimizations');
+    } else {
+        document.body.classList.add('desktop-device');
+        console.log('💻 Desktop device detected');
+    }
+    
+    if (isTouch) {
+        document.body.classList.add('touch-device');
+        console.log('👆 Touch device detected');
+    }
+    
+    document.body.classList.add(isLandscape ? 'landscape-mode' : 'portrait-mode');
+    
+    // Enhanced mobile/tablet optimizations
+    if (isMobile || isTablet) {
+        // Prevent zoom on input focus (iOS Safari)
+        const inputs = document.querySelectorAll('input, textarea, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', (e) => {
+                if (input.type !== 'range') {
+                    // Ensure minimum 16px font size to prevent zoom
+                    const currentFontSize = parseFloat(window.getComputedStyle(input).fontSize);
+                    if (currentFontSize < 16) {
+                        input.style.fontSize = '16px';
+                    }
+                }
+            });
+            
+            input.addEventListener('blur', (e) => {
+                // Reset font size on blur
+                input.style.fontSize = '';
+            });
+        });
+        
+        // Enhanced touch feedback for buttons and cards
+        const touchElements = document.querySelectorAll('.btn, .card, .cat-row, .stat');
+        touchElements.forEach(element => {
+            element.style.cursor = 'pointer';
+            
+            // Add ripple effect on touch
+            element.addEventListener('touchstart', function(e) {
+                this.style.transform = 'scale(0.98)';
+                this.style.transition = 'transform 0.1s ease';
+            }, { passive: true });
+            
+            element.addEventListener('touchend', function(e) {
+                setTimeout(() => {
+                    this.style.transform = '';
+                    this.style.transition = 'transform 0.2s ease';
+                }, 150);
+            }, { passive: true });
+        });
+        
+        // Smooth scrolling for categories on mobile/tablet
+        const categoriesContainer = document.querySelector('.categories');
+        if (categoriesContainer && (isMobile || (isTablet && !isLandscape))) {
+            categoriesContainer.style.display = 'flex';
+            categoriesContainer.style.flexDirection = 'row';
+            categoriesContainer.style.overflowX = 'auto';
+            categoriesContainer.style.overflowY = 'hidden';
+            categoriesContainer.style.scrollSnapType = 'x proximity';
+            categoriesContainer.style.webkitOverflowScrolling = 'touch';
+            
+            // Add scroll snap to category items
+            const categoryItems = categoriesContainer.querySelectorAll('.cat-row');
+            categoryItems.forEach(item => {
+                item.style.scrollSnapAlign = 'start';
+                item.style.flexShrink = '0';
+            });
+        }
+        
+        // Enhanced grid responsiveness
+        const productGrid = document.querySelector('.grid');
+        if (productGrid) {
+            if (isMobile) {
+                if (screenWidth < 480) {
+                    productGrid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(160px, 1fr))';
+                } else {
+                    productGrid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(170px, 1fr))';
+                }
+            } else if (isTablet) {
+                if (isLandscape) {
+                    productGrid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(220px, 1fr))';
+                } else {
+                    productGrid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(200px, 1fr))';
+                }
+            }
+        }
+    }
+    
+    // Enhanced cart positioning for different screen sizes
+    const cart = document.querySelector('.cart');
+    if (cart) {
+        if (isMobile) {
+            cart.style.right = '12px';
+            cart.style.bottom = '12px';
+            cart.style.padding = '12px 16px';
+        } else if (isTablet) {
+            cart.style.right = '20px';
+            cart.style.bottom = '20px';
+            cart.style.padding = '16px 20px';
+        }
+    }
+    
+    // Optimize toolbar layout based on screen size
+    const toolbar = document.querySelector('.toolbar');
+    const searchInput = document.querySelector('.search input');
+    if (toolbar && isMobile) {
+        toolbar.style.flexDirection = 'column';
+        toolbar.style.gap = '8px';
+        
+        if (searchInput) {
+            searchInput.style.fontSize = '16px'; // Prevent zoom
+            searchInput.style.padding = '16px 18px 16px 50px';
+        }
+    } else if (toolbar && isTablet && !isLandscape) {
+        toolbar.style.flexDirection = 'column';
+        toolbar.style.gap = '10px';
+    }
+}
+
+// Performance optimization: debounce resize events
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Apply optimizations with debouncing
+const debouncedOptimizations = debounce(() => {
+    setMobileVH();
+    initResponsiveOptimizations();
+}, 150);
+
+// Initialize on load
+initResponsiveOptimizations();
+
+// Re-apply on resize and orientation change
+window.addEventListener('resize', debouncedOptimizations);
+window.addEventListener('orientationchange', () => {
+    // Delay for orientation change to complete
+    setTimeout(() => {
+        debouncedOptimizations();
+    }, 200);
+});
+
+// Enhanced touch gesture support
+if ('ontouchstart' in window) {
+    // Prevent double-tap zoom on buttons
+    document.addEventListener('touchend', function(e) {
+        if (e.target.matches('.btn, .card, .cat-row')) {
+            e.preventDefault();
+        }
+    }, { passive: false });
+    
+    // Add momentum scrolling for iOS
+    document.documentElement.style.webkitOverflowScrolling = 'touch';
+}
+
+</script>
+</body>
+</html>

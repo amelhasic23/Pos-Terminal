@@ -1,0 +1,11 @@
+{
+  "order_id": "TEST-001",
+  "items": [
+    {
+      "item_id": "item-123",
+      "variant_id": "variant-456",
+      "sku": "SKU-TEST-001",
+      "quantity": 2
+    }
+  ]
+}

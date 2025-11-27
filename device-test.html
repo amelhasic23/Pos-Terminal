@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+    <title>Loyverse POS - Device Test</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 40px; }
+        .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .test-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+        .test-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .device-icon { font-size: 48px; text-align: center; margin-bottom: 16px; }
+        .device-name { font-size: 20px; font-weight: bold; margin-bottom: 12px; text-align: center; }
+        .test-button {
+            display: block;
+            width: 100%;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 8px;
+            transition: all 0.2s ease;
+            min-height: 48px;
+        }
+        .test-button:hover { transform: translateY(-2px); }
+        .test-button:active { transform: scale(0.98); }
+        .results {
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+            font-family: monospace;
+            font-size: 14px;
+            min-height: 100px;
+        }
+        .status { padding: 8px; border-radius: 4px; margin: 4px 0; }
+        .success { background: rgba(46, 160, 67, 0.3); }
+        .error { background: rgba(231, 76, 60, 0.3); }
+        .info { background: rgba(52, 152, 219, 0.3); }
+        
+        @media (max-width: 768px) {
+            .container { padding: 0 10px; }
+            .test-grid { grid-template-columns: 1fr; gap: 16px; }
+            .test-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍽️ Loyverse POS - Multi-Device Test</h1>
+            <p>Testiraj funkcionalnost na različitim uređajima</p>
+            <p><strong>URL:</strong> <span id="currentUrl"></span></p>
+        </div>
+
+        <div class="test-grid">
+            <!-- Desktop Test -->
+            <div class="test-card">
+                <div class="device-icon">💻</div>
+                <div class="device-name">Desktop / Laptop</div>
+                <button class="test-button" onclick="testDesktop()">Test Desktop View</button>
+                <button class="test-button" onclick="testPerformance()">Test Performance</button>
+                <button class="test-button" onclick="testAPI()">Test API Connection</button>
+                <div class="results" id="desktop-results"></div>
+            </div>
+
+            <!-- Tablet Test -->
+            <div class="test-card">
+                <div class="device-icon">📱</div>
+                <div class="device-name">Tablet (iPad/Android)</div>
+                <button class="test-button" onclick="testTablet()">Test Tablet View</button>
+                <button class="test-button" onclick="testTouch()">Test Touch Targets</button>
+                <button class="test-button" onclick="testOrientation()">Test Orientations</button>
+                <div class="results" id="tablet-results"></div>
+            </div>
+
+            <!-- Phone Test -->
+            <div class="test-card">
+                <div class="device-icon">📞</div>
+                <div class="device-name">Mobile Phone</div>
+                <button class="test-button" onclick="testPhone()">Test Phone View</button>
+                <button class="test-button" onclick="testPWA()">Test PWA Features</button>
+                <button class="test-button" onclick="testOffline()">Test Offline Mode</button>
+                <div class="results" id="phone-results"></div>
+            </div>
+
+            <!-- Network Test -->
+            <div class="test-card">
+                <div class="device-icon">🌐</div>
+                <div class="device-name">Network / Multi-Device</div>
+                <button class="test-button" onclick="testNetwork()">Test Network Access</button>
+                <button class="test-button" onclick="testCORS()">Test CORS Proxy</button>
+                <button class="test-button" onclick="testSync()">Test Real-time Sync</button>
+                <div class="results" id="network-results"></div>
+            </div>
+        </div>
+
+        <div class="test-card" style="margin-top: 20px;">
+            <div class="device-name">🚀 Quick Launch</div>
+            <button class="test-button" onclick="openMainApp()" style="background: linear-gradient(135deg, #2ecc71, #27ae60);">
+                ▶️ Open Loyverse POS Interface
+            </button>
+            <button class="test-button" onclick="runAllTests()" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+                🧪 Run All Tests
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Set current URL
+        document.getElementById('currentUrl').textContent = window.location.href;
+
+        function log(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            const timestamp = new Date().toLocaleTimeString();
+            const statusClass = type === 'success' ? 'success' : type === 'error' ? 'error' : 'info';
+            element.innerHTML += `<div class="status ${statusClass}">[${timestamp}] ${message}</div>`;
+            element.scrollTop = element.scrollHeight;
+        }
+
+        function clearLog(elementId) {
+            document.getElementById(elementId).innerHTML = '';
+        }
+
+        // Desktop Tests
+        function testDesktop() {
+            clearLog('desktop-results');
+            log('desktop-results', '🖥️ Testing Desktop View...', 'info');
+            
+            // Test viewport
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            log('desktop-results', `Screen: ${width}x${height}`, width >= 1024 ? 'success' : 'error');
+            
+            // Test CSS Grid support
+            const supportsGrid = CSS.supports('display', 'grid');
+            log('desktop-results', `CSS Grid: ${supportsGrid ? 'Supported' : 'Not supported'}`, supportsGrid ? 'success' : 'error');
+            
+            // Test browser features
+            const features = {
+                'Local Storage': !!window.localStorage,
+                'Session Storage': !!window.sessionStorage,
+                'IndexedDB': !!window.indexedDB,
+                'Service Worker': 'serviceWorker' in navigator,
+                'Fetch API': !!window.fetch
+            };
+            
+            Object.entries(features).forEach(([feature, supported]) => {
+                log('desktop-results', `${feature}: ${supported ? 'Yes' : 'No'}`, supported ? 'success' : 'error');
+            });
+        }
+
+        function testPerformance() {
+            log('desktop-results', '⚡ Testing Performance...', 'info');
+            
+            const startTime = performance.now();
+            
+            // Simulate some work
+            setTimeout(() => {
+                const endTime = performance.now();
+                const duration = endTime - startTime;
+                log('desktop-results', `Response Time: ${duration.toFixed(2)}ms`, duration < 100 ? 'success' : 'error');
+                
+                // Memory usage
+                if (performance.memory) {
+                    const memory = performance.memory;
+                    log('desktop-results', `Memory Used: ${(memory.usedJSHeapSize / 1024 / 1024).toFixed(1)}MB`, 'info');
+                }
+                
+                // Connection info
+                if (navigator.connection) {
+                    const conn = navigator.connection;
+                    log('desktop-results', `Connection: ${conn.effectiveType || 'Unknown'}`, 'info');
+                }
+            }, 50);
+        }
+
+        function testAPI() {
+            log('desktop-results', '🔗 Testing API Connection...', 'info');
+            
+            const baseUrl = window.location.origin;
+            
+            // Test health endpoint
+            fetch(`${baseUrl}/health`)
+                .then(response => response.json())
+                .then(data => {
+                    log('desktop-results', `Health Check: ${data.status}`, data.status === 'ok' ? 'success' : 'error');
+                })
+                .catch(error => {
+                    log('desktop-results', `Health Check Failed: ${error.message}`, 'error');
+                });
+                
+            // Test items endpoint
+            fetch(`${baseUrl}/items`)
+                .then(response => response.json())
+                .then(data => {
+                    const count = data.items?.length || 0;
+                    log('desktop-results', `Items Loaded: ${count}`, count > 0 ? 'success' : 'error');
+                })
+                .catch(error => {
+                    log('desktop-results', `Items Test Failed: ${error.message}`, 'error');
+                });
+        }
+
+        // Tablet Tests
+        function testTablet() {
+            clearLog('tablet-results');
+            log('tablet-results', '📱 Testing Tablet View...', 'info');
+            
+            const width = window.innerWidth;
+            const isTablet = width >= 768 && width <= 1024;
+            log('tablet-results', `Tablet Range: ${isTablet ? 'Yes' : 'No'} (${width}px)`, isTablet ? 'success' : 'info');
+            
+            // Touch support
+            const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+            log('tablet-results', `Touch Support: ${hasTouch ? 'Yes' : 'No'}`, hasTouch ? 'success' : 'info');
+            
+            // Orientation
+            const orientation = screen.orientation?.type || 'unknown';
+            log('tablet-results', `Orientation: ${orientation}`, 'info');
+        }
+
+        function testTouch() {
+            log('tablet-results', '👆 Testing Touch Targets...', 'info');
+            
+            // Test button sizes
+            const buttons = document.querySelectorAll('.test-button');
+            let passingButtons = 0;
+            
+            buttons.forEach((btn, index) => {
+                const rect = btn.getBoundingClientRect();
+                const minSize = 44; // Apple HIG minimum
+                const isGoodSize = rect.height >= minSize && rect.width >= minSize;
+                
+                if (isGoodSize) passingButtons++;
+            });
+            
+            log('tablet-results', `Touch Targets: ${passingButtons}/${buttons.length} meet 44px minimum`, 
+                passingButtons === buttons.length ? 'success' : 'error');
+                
+            // Test tap delay
+            const tapStart = performance.now();
+            document.addEventListener('touchstart', () => {
+                const tapEnd = performance.now();
+                const delay = tapEnd - tapStart;
+                log('tablet-results', `Tap Delay: ${delay.toFixed(2)}ms`, delay < 300 ? 'success' : 'error');
+            }, { once: true });
+        }
+
+        function testOrientation() {
+            log('tablet-results', '🔄 Testing Orientations...', 'info');
+            
+            if (screen.orientation) {
+                log('tablet-results', `Current: ${screen.orientation.type}`, 'info');
+                log('tablet-results', `Angle: ${screen.orientation.angle}°`, 'info');
+                
+                screen.orientation.addEventListener('change', () => {
+                    log('tablet-results', `Changed to: ${screen.orientation.type}`, 'success');
+                });
+            } else {
+                log('tablet-results', 'Orientation API not supported', 'error');
+            }
+        }
+
+        // Phone Tests
+        function testPhone() {
+            clearLog('phone-results');
+            log('phone-results', '📞 Testing Phone View...', 'info');
+            
+            const width = window.innerWidth;
+            const isPhone = width < 768;
+            log('phone-results', `Phone Size: ${isPhone ? 'Yes' : 'No'} (${width}px)`, isPhone ? 'success' : 'info');
+            
+            // Viewport fit
+            const supportsViewportFit = CSS.supports('padding', 'env(safe-area-inset-top)');
+            log('phone-results', `Safe Area Support: ${supportsViewportFit ? 'Yes' : 'No'}`, supportsViewportFit ? 'success' : 'info');
+        }
+
+        function testPWA() {
+            log('phone-results', '📱 Testing PWA Features...', 'info');
+            
+            // Manifest
+            const hasManifest = document.querySelector('link[rel="manifest"]');
+            log('phone-results', `Manifest: ${hasManifest ? 'Found' : 'Missing'}`, hasManifest ? 'success' : 'error');
+            
+            // Service Worker
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations()
+                    .then(registrations => {
+                        log('phone-results', `Service Workers: ${registrations.length}`, registrations.length > 0 ? 'success' : 'info');
+                    });
+            }
+            
+            // Install prompt
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+            log('phone-results', `Installed as PWA: ${isStandalone ? 'Yes' : 'No'}`, isStandalone ? 'success' : 'info');
+        }
+
+        function testOffline() {
+            log('phone-results', '🔌 Testing Offline Mode...', 'info');
+            
+            const isOnline = navigator.onLine;
+            log('phone-results', `Network Status: ${isOnline ? 'Online' : 'Offline'}`, isOnline ? 'success' : 'error');
+            
+            // Test cache
+            if ('caches' in window) {
+                caches.keys().then(names => {
+                    log('phone-results', `Cache Storage: ${names.length} caches`, names.length > 0 ? 'success' : 'info');
+                });
+            }
+        }
+
+        // Network Tests
+        function testNetwork() {
+            clearLog('network-results');
+            log('network-results', '🌐 Testing Network Access...', 'info');
+            
+            // Get network info
+            const url = new URL(window.location);
+            log('network-results', `Host: ${url.hostname}:${url.port}`, 'info');
+            
+            // Test from different IPs
+            if (window.location.hostname !== 'localhost') {
+                log('network-results', 'Accessing from network IP', 'success');
+            } else {
+                log('network-results', 'Local access only', 'info');
+            }
+        }
+
+        function testCORS() {
+            log('network-results', '🔗 Testing CORS Proxy...', 'info');
+            
+            fetch('/health', { method: 'GET' })
+                .then(response => {
+                    const corsHeaders = response.headers.get('Access-Control-Allow-Origin');
+                    log('network-results', `CORS Headers: ${corsHeaders ? 'Present' : 'Missing'}`, corsHeaders ? 'success' : 'error');
+                    return response.json();
+                })
+                .then(data => {
+                    log('network-results', `Proxy Status: ${data.status}`, data.status === 'ok' ? 'success' : 'error');
+                })
+                .catch(error => {
+                    log('network-results', `CORS Test Failed: ${error.message}`, 'error');
+                });
+        }
+
+        function testSync() {
+            log('network-results', '🔄 Testing Real-time Sync...', 'info');
+            
+            // Test multiple rapid requests
+            const requests = [];
+            for (let i = 0; i < 3; i++) {
+                requests.push(
+                    fetch('/health')
+                        .then(r => r.json())
+                        .then(() => i + 1)
+                );
+            }
+            
+            Promise.all(requests)
+                .then(results => {
+                    log('network-results', `Concurrent Requests: ${results.length}/3 successful`, 'success');
+                })
+                .catch(error => {
+                    log('network-results', `Sync Test Failed: ${error.message}`, 'error');
+                });
+        }
+
+        // Utility Functions
+        function openMainApp() {
+            window.open('/loyverse-interface.html', '_blank');
+        }
+
+        function runAllTests() {
+            testDesktop();
+            testPerformance();
+            testAPI();
+            testTablet();
+            testTouch();
+            testPhone();
+            testPWA();
+            testNetwork();
+            testCORS();
+        }
+
+        // Auto-detect device type and run initial tests
+        window.addEventListener('load', () => {
+            const width = window.innerWidth;
+            
+            if (width >= 1024) {
+                setTimeout(() => testDesktop(), 1000);
+            } else if (width >= 768) {
+                setTimeout(() => testTablet(), 1000);
+            } else {
+                setTimeout(() => testPhone(), 1000);
+            }
+        });
+
+        // Add orientation change listener
+        window.addEventListener('orientationchange', () => {
+            setTimeout(() => {
+                log('tablet-results', `Orientation changed to ${screen.orientation?.type || 'unknown'}`, 'info');
+            }, 100);
+        });
+    </script>
+</body>
+</html>

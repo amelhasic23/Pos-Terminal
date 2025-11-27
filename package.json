@@ -1,0 +1,63 @@
+{
+  "name": "loyverse-cors-proxy",
+  "version": "2.1.0",
+  "description": "Secure Loyverse CORS Proxy Server for BIS ERP Integration",
+  "main": "./cors-proxy-server.js",
+  "bin": {
+    "loyverse-proxy": "./cors-proxy-server.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "start:cors": "node cors-proxy-server.js",
+    "start:both": "concurrently \"npm run start\" \"npm run start:cors\"",
+    "dev": "nodemon server.js",
+    "start:bind": "cross-env HOST=0.0.0.0 node server.js",
+    "build": "pkg . --targets node18-win-x64 --output loyverse-proxy.exe",
+    "build-all": "pkg . --targets node18-win-x64,node18-linux-x64 --out-path dist/",
+    "test": "node --test",
+    "test:vitest": "vitest",
+    "test:run": "node --test tests/*.test.js",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
+    "test:csp": "node test-csp.js",
+    "postinstall": "echo Installation complete",
+    "check": "node -e \"console.log('✅ Node.js is working')\"",
+    "diagnose": "node -e \"console.log('🔍 Diagnosing...'); console.log('Node:', process.version); console.log('Platform:', process.platform);\"",
+    "security:check": "npm run test:csp"
+  },
+  "pkg": {
+    "scripts": [
+      "./cors-proxy-server.js"
+    ],
+    "assets": [
+      "loyverse-interface.html",
+      "config.js",
+      "logger.js",
+      "validator.js",
+      "package.json"
+    ],
+    "outputPath": "dist/",
+    "targets": [
+      "node18-win-x64"
+    ]
+  },
+  "dependencies": {
+    "axios": "^1.13.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "node-fetch": "^3.3.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.0.7",
+    "@vitest/ui": "^4.0.7",
+    "c8": "^10.1.3",
+    "cross-env": "^7.0.3",
+    "pkg": "^5.8.1",
+    "vitest": "^4.0.7"
+  },
+  "author": "Loyverse Integration Team",
+  "license": "MIT"
+}

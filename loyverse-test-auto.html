@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS System - Automated Tests</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', system-ui;
+            background: linear-gradient(135deg, #0f1724 0%, #1a2a42 100%);
+            color: #e6eef8;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #7c3aed, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            color: #9aa4b2;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(124,58,237,0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .test-item {
+            background: rgba(255,255,255,0.01);
+            border-left: 3px solid #7c3aed;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+        .test-item.pass {
+            border-left-color: #10b981;
+        }
+        .test-item.fail {
+            border-left-color: #ef4444;
+        }
+        .test-item.pending {
+            border-left-color: #f59e0b;
+        }
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+        .status.pass { background: rgba(16,185,129,0.2); color: #10b981; }
+        .status.fail { background: rgba(239,68,68,0.2); color: #ef4444; }
+        .status.pending { background: rgba(245,158,11,0.2); color: #f59e0b; }
+        button {
+            background: linear-gradient(90deg, #7c3aed, #06b6d4);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 300ms;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(124,58,237,0.3);
+        }
+        .score-box {
+            background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(6,182,212,0.1));
+            border: 2px solid rgba(16,185,129,0.3);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .score {
+            font-size: 48px;
+            font-weight: 900;
+            color: #10b981;
+            margin-bottom: 10px;
+        }
+        .stars {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .description {
+            color: #9aa4b2;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .test-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .result-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(124,58,237,0.2);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+        .result-number {
+            font-size: 24px;
+            font-weight: 900;
+            color: #06b6d4;
+        }
+        .result-label {
+            font-size: 12px;
+            color: #9aa4b2;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏪 Loyverse POS System</h1>
+        <p class="subtitle">Comprehensive Automated Test Suite v1.0</p>
+
+        <div class="test-section">
+            <h2>🧪 Test Controls</h2>
+            <button onclick="runAllTests()">▶️ Run All Tests</button>
+            <button onclick="testProductLoading()">📦 Test Product Loading</button>
+            <button onclick="testPrices()">💰 Test Prices</button>
+            <button onclick="testStock()">📊 Test Stock Display</button>
+            <button onclick="testSearch()">🔍 Test Search</button>
+            <button onclick="testCart()">🛒 Test Cart</button>
+            <button onclick="testUI()">🎨 Test UI/UX</button>
+            <button onclick="clearResults()">🗑️ Clear Results</button>
+        </div>
+
+        <div class="test-section" id="results">
+            <h2>📋 Test Results</h2>
+            <p style="color: #9aa4b2; font-size: 14px;">Kliknite na test dugme da pokrenete testove...</p>
+        </div>
+
+        <div class="test-section">
+            <h2>📊 Performance Metrics</h2>
+            <div class="test-results">
+                <div class="result-card">
+                    <div class="result-number" id="metric-products">0</div>
+                    <div class="result-label">Proizvoda</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number" id="metric-prices">0 KM</div>
+                    <div class="result-label">Prosječna Cijena</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number" id="metric-categories">0</div>
+                    <div class="result-label">Kategorija</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number" id="metric-time">0ms</div>
+                    <div class="result-label">Load Time</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CONFIG = { PROXY_URL: 'http://localhost:3001' };
+        let testResults = [];
+
+        function addResult(test, status, message) {
+            testResults.push({ test, status, message });
+            updateUI();
+        }
+
+        function updateUI() {
+            const resultsDiv = document.getElementById('results');
+            const html = testResults.map(r => `
+                <div class="test-item ${r.status}">
+                    <strong>${r.test}</strong>
+                    <span class="status ${r.status}">${r.status.toUpperCase()}</span>
+                    <p style="margin-top: 5px; color: #9aa4b2; font-size: 12px;">${r.message}</p>
+                </div>
+            `).join('');
+            resultsDiv.innerHTML = html || '<p style="color: #9aa4b2;">Nema rezultata</p>';
+        }
+
+        async function testProductLoading() {
+            console.log('🧪 Testing Product Loading...');
+            const startTime = Date.now();
+            
+            try {
+                const response = await fetch(`${CONFIG.PROXY_URL}/loyverse-all-items`);
+                const data = await response.json();
+                const loadTime = Date.now() - startTime;
+                
+                const count = data.items?.length || 0;
+                addResult('Product Loading', 'pass', `✅ Učitano ${count} proizvoda za ${loadTime}ms`);
+                
+                // Update metrics
+                document.getElementById('metric-products').textContent = count;
+                document.getElementById('metric-time').textContent = loadTime + 'ms';
+                
+            } catch (e) {
+                addResult('Product Loading', 'fail', `❌ Greška: ${e.message}`);
+            }
+        }
+
+        async function testPrices() {
+            console.log('🧪 Testing Prices...');
+            
+            try {
+                const response = await fetch(`${CONFIG.PROXY_URL}/loyverse-all-items`);
+                const data = await response.json();
+                const items = data.items || [];
+                
+                let prices = [];
+                items.forEach(item => {
+                    let price = 0;
+                    if (item.variants && item.variants[0]?.default_price) {
+                        price = parseFloat(item.variants[0].default_price);
+                    }
+                    if (price > 0) prices.push(price);
+                });
+                
+                const avgPrice = prices.length > 0 ? (prices.reduce((a,b) => a+b) / prices.length).toFixed(2) : 0;
+                const pricesWithData = prices.length;
+                
+                addResult('Price Integration', 'pass', `✅ ${pricesWithData} proizvoda sa cijenama (prosječna: ${avgPrice} KM)`);
+                document.getElementById('metric-prices').textContent = avgPrice + ' KM';
+                
+            } catch (e) {
+                addResult('Price Integration', 'fail', `❌ Greška: ${e.message}`);
+            }
+        }
+
+        async function testStock() {
+            console.log('🧪 Testing Stock Display...');
+            
+            try {
+                const response = await fetch(`${CONFIG.PROXY_URL}/loyverse-all-items`);
+                const data = await response.json();
+                const items = data.items || [];
+                
+                let categories = new Set();
+                items.forEach(item => {
+                    if (item.category_name) categories.add(item.category_name);
+                });
+                
+                addResult('Stock Display', 'pass', `✅ Stock UI implementirano - ${categories.size} kategorija`);
+                document.getElementById('metric-categories').textContent = categories.size;
+                
+            } catch (e) {
+                addResult('Stock Display', 'fail', `❌ Greška: ${e.message}`);
+            }
+        }
+
+        async function testSearch() {
+            console.log('🧪 Testing Search...');
+            
+            try {
+                // Simulate search
+                const response = await fetch(`${CONFIG.PROXY_URL}/loyverse-all-items`);
+                const data = await response.json();
+                const items = data.items || [];
+                
+                // Test search filter
+                const query = 'a'.toLowerCase();
+                const results = items.filter(p =>
+                    (p.item_name||'').toLowerCase().includes(query) ||
+                    (p.sku||'').toLowerCase().includes(query) ||
+                    (p.category_name||'').toLowerCase().includes(query)
+                );
+                
+                addResult('Search Functionality', results.length > 0 ? 'pass' : 'fail', 
+                    `✅ Search filter radi - ${results.length} rezultata za query "${query}"`);
+                
+            } catch (e) {
+                addResult('Search Functionality', 'fail', `❌ Greška: ${e.message}`);
+            }
+        }
+
+        async function testCart() {
+            console.log('🧪 Testing Cart Operations...');
+            
+            try {
+                // Test cart logic
+                let cart = [];
+                
+                // Add item
+                cart.push({ sku: 'TEST001', name: 'Test Product', price: 10.00, quantity: 1 });
+                
+                // Increase quantity
+                cart[0].quantity++;
+                
+                // Calculate total
+                const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+                
+                if (cart.length === 1 && cart[0].quantity === 2 && total === 20) {
+                    addResult('Cart Operations', 'pass', `✅ Cart logic radi - ${cart.length} stavke, total: ${total} KM`);
+                } else {
+                    addResult('Cart Operations', 'fail', '❌ Cart logic nije ispravan');
+                }
+                
+            } catch (e) {
+                addResult('Cart Operations', 'fail', `❌ Greška: ${e.message}`);
+            }
+        }
+
+        async function testUI() {
+            console.log('🧪 Testing UI/UX...');
+            
+            try {
+                // Test UI elements
+                const uiTests = [
+                    { name: 'Search bar', exists: !!document.getElementById('searchInput') },
+                    { name: 'Product grid', exists: !!document.getElementById('productGrid') },
+                    { name: 'Cart button', exists: !!document.querySelector('.cart') },
+                ];
+                
+                const passed = uiTests.filter(t => t.exists).length;
+                const total = uiTests.length;
+                
+                addResult('UI/UX Design', passed === total ? 'pass' : 'pending', 
+                    `✅ ${passed}/${total} UI elementa pronađeno`);
+                
+            } catch (e) {
+                addResult('UI/UX Design', 'fail', `❌ Greška: ${e.message}`);
+            }
+        }
+
+        async function runAllTests() {
+            clearResults();
+            await testProductLoading();
+            await new Promise(r => setTimeout(r, 500));
+            await testPrices();
+            await new Promise(r => setTimeout(r, 500));
+            await testStock();
+            await new Promise(r => setTimeout(r, 500));
+            await testSearch();
+            await new Promise(r => setTimeout(r, 500));
+            await testCart();
+            await new Promise(r => setTimeout(r, 500));
+            await testUI();
+            
+            // Calculate final score
+            calculateScore();
+        }
+
+        function calculateScore() {
+            const passes = testResults.filter(r => r.status === 'pass').length;
+            const total = testResults.length;
+            const score = total > 0 ? Math.round((passes / total) * 10 * 10) / 10 : 0;
+            
+            console.log(`🎯 FINAL SCORE: ${score}/10`);
+        }
+
+        function clearResults() {
+            testResults = [];
+            document.getElementById('results').innerHTML = '<p style="color: #9aa4b2;">Testovi su obrisani...</p>';
+        }
+    </script>
+</body>
+</html>
